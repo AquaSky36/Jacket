@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class of 2027 — Farewell Varsity Jackets</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-obsidian: #0B0909;
+      --bg-card: #141417;
+      --bg-subtle: #1c1c21;
+      --border-line: #282830;
+      --text-cream: #f5f2eb;
+      --text-stone: #9e9990;
+      --accent-crimson: #c83737;
+      --accent-gold: #e6b450;
+      --font-display: 'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-cream);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-obsidian);
+      color: var(--text-cream);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      background-image:
+        linear-gradient(to right, rgba(40, 40, 48, 0.5) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(40, 40, 48, 0.5) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    img { max-width: 100%; display: block; }
+    button, input, textarea { font-family: inherit; }
+    .hidden { display: none !important; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    @media (min-width: 640px) { .container { padding: 0 32px; } }
+
+    .ambient-glow { pointer-events: none; position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+    .glow-1 {
+      position: absolute; top: -120px; left: 8%; width: 480px; height: 360px;
+      border-radius: 999px; background: rgba(200, 55, 55, 0.14); filter: blur(120px);
+    }
+    .glow-2 {
+      position: absolute; top: 44%; right: -100px; width: 420px; height: 420px;
+      border-radius: 999px; background: rgba(230, 180, 80, 0.09); filter: blur(130px);
+    }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 9, 9, 0.88);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-line);
+    }
+    .header-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand-link {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+      color: var(--text-cream); font-family: var(--font-display); font-weight: 800;
+      font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .dot-crimson {
+      width: 10px; height: 10px; border-radius: 999px;
+      background: var(--accent-crimson); box-shadow: 0 0 10px var(--accent-crimson);
+      display: inline-block; flex-shrink: 0;
+    }
+    .dot-gold {
+      width: 8px; height: 8px; border-radius: 999px;
+      background: var(--accent-gold); display: inline-block; flex-shrink: 0;
+    }
+    .nav-links { display: none; align-items: center; gap: 22px; }
+    @media (min-width: 820px) { .nav-links { display: flex; } }
+    .nav-links a {
+      text-decoration: none; color: var(--text-stone); font-family: var(--font-mono);
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--text-cream); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .pill-counter {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px;
+      background: var(--bg-subtle); border: 1px solid var(--border-line); color: var(--text-cream);
+      text-decoration: none; font-family: var(--font-mono); font-size: 11px;
+    }
+    .pill-counter strong { color: var(--accent-gold); }
+    .btn-header {
+      display: inline-flex; align-items: center; padding: 7px 15px; border-radius: 999px;
+      background: var(--accent-crimson); color: var(--text-cream); text-decoration: none;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; transition: background 0.2s ease, color 0.2s ease;
+    }
+    .btn-header:hover { background: var(--accent-gold); color: var(--bg-obsidian); }
+
+    main { position: relative; z-index: 10; }
+
+    .hero-section { padding: 52px 0 36px; }
+    @media (min-width: 640px) { .hero-section { padding: 80px 0 48px; } }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 999px;
+      background: var(--bg-card); border: 1px solid var(--border-line); font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-gold);
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      margin: 0; font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+      font-size: clamp(2.1rem, 6vw, 4.35rem); line-height: 1.03; letter-spacing: -0.02em;
+      color: var(--text-cream); max-width: 900px; overflow-wrap: anywhere; word-break: break-word;
+    }
+    .hero-sub {
+      margin: 22px 0 0; font-size: clamp(1rem, 2.2vw, 1.2rem); color: var(--text-stone);
+      max-width: 670px; line-height: 1.65;
+    }
+    .hero-live-pill {
+      margin-top: 26px; display: inline-flex; align-items: center; gap: 12px;
+      padding: 12px 18px; border-radius: 16px; background: var(--bg-card);
+      border: 1px solid var(--border-line); font-family: var(--font-mono); font-size: 13px;
+    }
+    .hero-live-pill strong { color: var(--accent-gold); font-size: 15px; }
+    .sync-status-dot {
+      display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding-left: 12px;
+      border-left: 1px solid var(--border-line); font-size: 10px; color: var(--text-stone);
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .dot-live {
+      width: 6px; height: 6px; border-radius: 999px; background: #22c55e;
+      box-shadow: 0 0 8px #22c55e; display: inline-block;
+    }
+    .dot-local {
+      width: 6px; height: 6px; border-radius: 999px; background: var(--accent-gold);
+      display: inline-block;
+    }
+    .hero-ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 999px;
+      border: none; background: var(--accent-crimson); color: var(--text-cream); text-decoration: none;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; cursor: pointer; box-shadow: 0 12px 26px -10px rgba(200, 55, 55, 0.75);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-primary:hover { background: var(--accent-gold); color: var(--bg-obsidian); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 999px;
+      background: var(--bg-card); border: 1px solid var(--border-line); color: var(--text-cream);
+      text-decoration: none; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em;
+      text-transform: uppercase; transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn-secondary:hover { background: var(--bg-subtle); border-color: rgba(245, 242, 235, 0.4); }
+    .hero-meta {
+      margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border-line);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--text-stone);
+    }
+
+    .ticker-bar {
+      border-top: 1px solid var(--border-line); border-bottom: 1px solid var(--border-line);
+      background: rgba(20, 20, 23, 0.85); padding: 13px 0; overflow: hidden; user-select: none;
+    }
+    @keyframes tickerSlide { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+    .ticker-track {
+      display: flex; width: max-content; animation: tickerSlide 28s linear infinite;
+      font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;
+    }
+    .ticker-group { display: flex; align-items: center; gap: 28px; padding: 0 14px; }
+    .txt-gold { color: var(--accent-gold); font-weight: 700; }
+    .txt-crimson { color: var(--accent-crimson); font-weight: 700; }
+    .txt-stone { color: var(--text-stone); }
+    .txt-cream { color: var(--text-cream); }
+
+    .section-block { padding: 72px 0; }
+    @media (min-width: 640px) { .section-block { padding: 96px 0; } }
+    .section-alt { border-top: 1px solid var(--border-line); background: rgba(20, 20, 23, 0.48); }
+    .section-divider { display: flex; align-items: center; gap: 14px; margin-bottom: 34px; }
+    .section-label {
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-crimson); white-space: nowrap;
+    }
+    .section-line { height: 1px; flex: 1; background: var(--border-line); }
+
+    .story-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+    @media (min-width: 900px) { .story-grid { grid-template-columns: 5fr 7fr; gap: 48px; } }
+    .eyebrow-gold {
+      margin: 0 0 8px; font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-gold);
+    }
+    .section-heading {
+      margin: 0; font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+      font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.08; letter-spacing: -0.01em; color: var(--text-cream);
+    }
+    .quote-card {
+      margin-top: 24px; padding: 20px; border-radius: 18px; background: var(--bg-card);
+      border: 1px solid var(--border-line); box-shadow: 0 0 0 1px rgba(200, 55, 55, 0.22);
+    }
+    .quote-text {
+      margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 17px;
+      line-height: 1.38; color: var(--text-cream);
+    }
+    .quote-caption {
+      display: block; margin-top: 12px; font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-crimson);
+    }
+    .story-paragraphs p { margin: 0 0 18px; font-size: 16px; line-height: 1.7; color: var(--text-stone); }
+    .story-paragraphs p:last-child { margin-bottom: 0; color: var(--text-cream); }
+
+    .risk-disclaimer-wrap {
+      padding: 22px 0; border-top: 1px solid var(--border-line); background: rgba(11, 9, 9, 0.92);
+    }
+    .risk-box-red {
+      border-radius: 14px; background: rgba(200, 55, 55, 0.14); border: 1px solid rgba(200, 55, 55, 0.72);
+      padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      font-size: 13px; color: var(--text-cream);
+    }
+    .risk-badge {
+      padding: 3px 9px; border-radius: 999px; background: var(--accent-crimson); color: var(--text-cream);
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; flex-shrink: 0;
+    }
+
+    .specs-top { display: flex; flex-direction: column; gap: 22px; margin-bottom: 44px; }
+    @media (min-width: 900px) { .specs-top { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .specs-sub { margin: 14px 0 0; max-width: 620px; color: var(--text-stone); font-size: 16px; line-height: 1.65; }
+    .specs-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 900px) { .specs-grid { grid-template-columns: 5fr 7fr; } }
+    .preview-card {
+      border-radius: 24px; background: var(--bg-card); border: 1px solid var(--border-line);
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .preview-top {
+      display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono);
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-stone);
+    }
+    .badge-mini {
+      padding: 4px 10px; border-radius: 999px; background: var(--bg-subtle);
+      border: 1px solid var(--border-line); color: var(--accent-gold); font-family: var(--font-mono); font-size: 10px;
+    }
+    .svg-wrap { margin: 22px 0; display: flex; justify-content: center; }
+    .svg-wrap svg { width: 100%; max-width: 290px; height: auto; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.75)); }
+    .preview-bottom {
+      padding-top: 14px; border-top: 1px solid var(--border-line); display: flex;
+      justify-content: space-between; gap: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--text-stone);
+    }
+    .reasons-stack { display: flex; flex-direction: column; gap: 18px; justify-content: space-between; }
+    .reason-card {
+      border-radius: 22px; background: var(--bg-card); border: 1px solid var(--border-line);
+      padding: 22px; display: flex; align-items: flex-start; gap: 16px; transition: border-color 0.2s ease;
+    }
+    .reason-card:hover { border-color: rgba(230, 180, 80, 0.5); }
+    .reason-num {
+      width: 42px; height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700; flex-shrink: 0;
+    }
+    .num-crimson { background: rgba(200, 55, 55, 0.16); border: 1px solid rgba(200, 55, 55, 0.35); color: var(--accent-crimson); }
+    .num-gold { background: rgba(230, 180, 80, 0.16); border: 1px solid rgba(230, 180, 80, 0.35); color: var(--accent-gold); }
+    .reason-card h3 { margin: 0; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: 18px; color: var(--text-cream); }
+    .reason-card p { margin: 6px 0 0; font-size: 14px; color: var(--text-stone); line-height: 1.6; }
+
+    .poll-header { display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
+    @media (min-width: 900px) { .poll-header { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .poll-badge {
+      display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 16px;
+      background: var(--bg-card); border: 1px solid var(--border-line); font-family: var(--font-mono);
+      font-size: 11px; color: var(--text-cream); align-self: flex-start;
+    }
+
+    .jacket-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 580px) { .jacket-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .jacket-grid { grid-template-columns: repeat(4, 1fr); } }
+    .jacket-card {
+      border-radius: 24px; background: var(--bg-card); border: 1px solid var(--border-line);
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+    .jacket-card:hover { transform: translateY(-4px); border-color: rgba(230, 180, 80, 0.55); box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.85); }
+    .jacket-card.selected {
+      background: #19191f; border-color: var(--accent-gold);
+      box-shadow: 0 20px 40px -14px rgba(200, 55, 55, 0.35), 0 0 0 2px var(--accent-gold);
+    }
+    .card-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .card-tag {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent-gold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .card-vote-badge {
+      font-family: var(--font-mono); font-size: 10px; padding: 3px 9px; border-radius: 999px;
+      background: var(--bg-subtle); border: 1px solid var(--border-line); color: var(--text-cream);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .card-img-box {
+      position: relative; border-radius: 16px; background: var(--bg-obsidian);
+      border: 1px solid var(--border-line); overflow: hidden; aspect-ratio: 4 / 3; margin-bottom: 14px;
+    }
+    .card-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+    .jacket-card:hover .card-img-box img { transform: scale(1.04); }
+    .view-btn {
+      position: absolute; bottom: 10px; right: 10px; padding: 6px 11px; border-radius: 10px;
+      background: rgba(11, 9, 9, 0.9); border: 1px solid var(--border-line); color: var(--text-cream);
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.06em; cursor: pointer; transition: background 0.2s ease, color 0.2s ease;
+    }
+    .view-btn:hover { background: var(--accent-gold); color: var(--bg-obsidian); }
+    .card-title { margin: 0; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: 17px; color: var(--text-cream); }
+    .card-desc { margin: 6px 0 0; font-size: 13px; color: var(--text-stone); line-height: 1.5; }
+    .card-footer { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-line); }
+    .select-btn {
+      width: 100%; padding: 11px 14px; border-radius: 12px; background: var(--bg-obsidian);
+      border: 1px solid var(--border-line); color: var(--text-cream); font-family: var(--font-mono);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.2s ease, color 0.2s ease;
+    }
+    .select-btn:hover { background: var(--accent-crimson); }
+    .select-btn.picked { background: var(--accent-gold); border-color: var(--accent-gold); color: var(--bg-obsidian); font-weight: 700; }
+
+    .voting-panel {
+      margin-top: 30px; border-radius: 26px; background: var(--bg-card); border: 1px solid var(--border-line);
+      padding: 22px; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.9);
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    @media (min-width: 640px) { .voting-panel { padding: 32px; } }
+
+    .tally-box { border-radius: 18px; background: var(--bg-subtle); border: 1px solid var(--border-line); padding: 18px; }
+    .tally-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border-line); margin-bottom: 14px;
+    }
+    .tally-title-wrap {
+      display: flex; align-items: center; gap: 9px; font-family: var(--font-mono);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-cream);
+    }
+    .tally-meta-right { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .tally-refresh-btn {
+      padding: 5px 10px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border-line);
+      color: var(--text-stone); font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.06em; cursor: pointer; transition: color 0.2s, border-color 0.2s;
+    }
+    .tally-refresh-btn:hover { color: var(--accent-gold); border-color: var(--accent-gold); }
+    .tally-total { font-family: var(--font-mono); font-size: 13px; color: var(--text-cream); }
+    .tally-total strong { color: var(--accent-gold); font-size: 16px; }
+
+    .tally-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 580px) { .tally-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .tally-grid { grid-template-columns: repeat(4, 1fr); } }
+    .tally-item { border-radius: 12px; padding: 11px 13px; background: rgba(11, 9, 9, 0.85); border: 1px solid var(--border-line); }
+    .tally-item.active { background: var(--bg-card); border-color: var(--accent-gold); }
+    .tally-item-top { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; }
+    .tally-item-name {
+      margin: 4px 0 8px; font-family: var(--font-display); font-weight: 700; font-size: 13px;
+      color: var(--text-cream); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .tally-bar-track { width: 100%; height: 6px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; }
+    .tally-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-crimson), var(--accent-gold)); transition: width 0.3s ease; }
+
+    .size-box { border-radius: 18px; background: var(--bg-subtle); border: 1px solid var(--border-line); padding: 20px; }
+    .size-chart-frame {
+      margin: 14px 0 18px; border-radius: 16px; background: #ffffff;
+      border: 1px solid var(--border-line); padding: 12px; max-width: 680px;
+    }
+    .size-chart-frame img { width: 100%; max-height: 440px; object-fit: contain; margin: 0 auto; border-radius: 10px; }
+    .chest-print-note { margin: 0; font-size: 14px; color: var(--text-stone); line-height: 1.6; }
+
+    .size-mcq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 10px; }
+    .size-tile {
+      position: relative; display: flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 10px 14px; border-radius: 14px; background: rgba(11, 9, 9, 0.85);
+      border: 1px solid var(--border-line); color: var(--text-cream); font-family: var(--font-mono);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; user-select: none;
+      transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .size-tile:hover { border-color: rgba(230, 180, 80, 0.65); transform: translateY(-1px); }
+    .size-tile input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+    .size-tile.active {
+      background: linear-gradient(135deg, rgba(230, 180, 80, 0.18), rgba(200, 55, 55, 0.16));
+      border-color: var(--accent-gold); color: var(--accent-gold);
+      box-shadow: 0 0 0 1px var(--accent-gold), 0 10px 22px -12px rgba(230, 180, 80, 0.55);
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 900px) { .form-grid { grid-template-columns: 5fr 7fr; gap: 32px; } }
+    .info-summary-card { border-radius: 18px; background: var(--bg-subtle); border: 1px solid var(--border-line); padding: 18px; margin-top: 14px; }
+    .info-summary-row {
+      display: flex; justify-content: space-between; gap: 12px; padding: 7px 0;
+      border-bottom: 1px solid rgba(40, 40, 48, 0.7); font-family: var(--font-mono); font-size: 12px;
+    }
+    .info-summary-row:last-child { border-bottom: none; }
+    .selected-status-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
+      background: var(--bg-subtle); border: 1px solid var(--border-line); font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-gold);
+    }
+    .saved-badge { padding: 2px 8px; border-radius: 999px; background: var(--accent-crimson); color: var(--text-cream); font-size: 10px; }
+    .selected-title-display { margin: 8px 0 0; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 22px; color: var(--text-cream); }
+    .field-group { margin-bottom: 16px; }
+    .field-label {
+      display: block; margin-bottom: 7px; font-family: var(--font-mono); font-size: 11px;
+      font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-cream);
+    }
+    .text-input, .text-area {
+      width: 100%; padding: 13px 15px; border-radius: 14px; background: var(--bg-obsidian);
+      border: 1px solid var(--border-line); color: var(--text-cream); font-size: 14px;
+      outline: none; transition: border-color 0.2s ease;
+    }
+    .text-input:focus, .text-area:focus { border-color: var(--accent-gold); }
+    .text-input.error-border { border-color: var(--accent-crimson); }
+    .error-msg { margin: 6px 0 0; font-family: var(--font-mono); font-size: 11px; color: var(--accent-crimson); }
+
+    .comment-note-box {
+      margin-top: 10px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(230, 180, 80, 0.07); border: 1px solid rgba(230, 180, 80, 0.28);
+      font-size: 12.5px; line-height: 1.55; color: var(--text-stone);
+    }
+
+    .payment-mode-box {
+      margin-top: 20px; border-radius: 22px; background: var(--bg-card);
+      border: 1px solid rgba(230, 180, 80, 0.45);
+      box-shadow: 0 18px 40px -22px rgba(230, 180, 80, 0.25); padding: 20px 24px;
+    }
+    .payment-mode-head {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-gold);
+    }
+    .payment-mode-body { margin: 0; font-size: 14px; line-height: 1.65; color: var(--text-cream); }
+
+    .submit-row { display: flex; justify-content: flex-end; }
+    .btn-submit {
+      width: 100%; padding: 14px 26px; border-radius: 14px; border: none;
+      background: var(--accent-crimson); color: var(--text-cream); font-family: var(--font-mono);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.2s ease, color 0.2s ease;
+    }
+    @media (min-width: 640px) { .btn-submit { width: auto; } }
+    .btn-submit:hover { background: var(--accent-gold); color: var(--bg-obsidian); }
+    .btn-submit:disabled { opacity: 0.6; cursor: wait; }
+
+    .creator-studio {
+      margin-top: 34px; border-radius: 26px; background: var(--bg-card);
+      border: 2px solid var(--accent-gold); padding: 22px;
+      box-shadow: 0 24px 60px -20px rgba(230, 180, 80, 0.25);
+    }
+    @media (min-width: 640px) { .creator-studio { padding: 32px; } }
+    .studio-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border-line); margin-bottom: 22px;
+    }
+    .studio-block {
+      border-radius: 18px; background: rgba(11, 9, 9, 0.88);
+      border: 1px solid var(--border-line); padding: 18px; margin-bottom: 20px;
+    }
+    .studio-block-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .studio-grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (min-width: 720px) { .studio-grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    .studio-grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (min-width: 720px) { .studio-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    .studio-input, .studio-textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; background: var(--bg-card);
+      border: 1px solid var(--border-line); color: var(--text-cream); font-size: 13px; outline: none;
+    }
+    .studio-input:focus, .studio-textarea:focus { border-color: var(--accent-gold); }
+    .studio-mini-label {
+      display: block; margin-bottom: 5px; font-family: var(--font-mono); font-size: 10px;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-stone);
+    }
+    .btn-sm {
+      padding: 8px 14px; border-radius: 10px; font-family: var(--font-mono); font-size: 11px;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer;
+      border: 1px solid var(--border-line);
+    }
+    .btn-gold { background: var(--accent-gold); border-color: var(--accent-gold); color: var(--bg-obsidian); }
+    .btn-crimson { background: var(--accent-crimson); border-color: var(--accent-crimson); color: var(--text-cream); }
+    .btn-dark { background: var(--bg-subtle); color: var(--text-cream); }
+    .cj-card { border-radius: 14px; background: var(--bg-card); border: 1px solid var(--border-line); padding: 14px; }
+    .cj-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .cj-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cj-thumb-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    .cj-thumb-box { border-radius: 10px; background: var(--bg-obsidian); border: 1px solid var(--border-line); padding: 8px; }
+    .cj-thumb-box img { width: 100%; height: 92px; object-fit: contain; border-radius: 6px; margin-top: 6px; }
+    .file-input-sm { width: 100%; font-family: var(--font-mono); font-size: 10px; color: var(--text-stone); margin-top: 4px; }
+    .json-size-note { font-family: var(--font-mono); font-size: 11px; color: var(--accent-gold); }
+    .response-item {
+      border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-line);
+      padding: 12px 14px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px; margin-bottom: 8px;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-line); padding: 34px 0;
+      background: rgba(20, 20, 23, 0.55); position: relative; z-index: 10;
+    }
+    .footer-inner {
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      gap: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--text-stone);
+    }
+    @media (min-width: 640px) { .footer-inner { flex-direction: row; } }
+    .footer-secret-btn {
+      background: none; border: none; padding: 4px 0; color: var(--text-cream);
+      font-family: var(--font-mono); font-size: 11px; cursor: pointer; user-select: none;
+    }
+    .footer-secret-btn:hover { color: var(--accent-gold); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      width: 100%; max-width: 860px; border-radius: 24px; background: var(--bg-card);
+      border: 1px solid var(--border-line); padding: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+    .modal-card-sm { max-width: 390px; border-color: rgba(230, 180, 80, 0.6); }
+    .modal-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border-line); margin-bottom: 16px;
+    }
+    .lightbox-images { display: grid; grid-template-columns: 1fr; gap: 14px; max-height: 62vh; overflow-y: auto; }
+    @media (min-width: 700px) { .lightbox-images.two-cols { grid-template-columns: repeat(2, 1fr); } }
+    .lb-pane { border-radius: 16px; background: var(--bg-obsidian); border: 1px solid var(--border-line); padding: 12px; text-align: center; }
+    .lb-pane img { margin: 8px auto 0; max-height: 48vh; object-fit: contain; border-radius: 10px; }
+
+    .toast-box {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
+      z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast-box.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast-pill {
+      display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px;
+      background: var(--text-cream); color: var(--bg-obsidian); font-family: var(--font-mono);
+      font-size: 12px; font-weight: 700; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow" aria-hidden="true">
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+  </div>
+
+  <!-- STICKY TOP HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-link">
+        <span class="dot-crimson"></span>
+        <span id="txt-brand-name">BATCH '27 // FAREWELL</span>
+      </a>
+
+      <nav class="nav-links">
+        <a id="txt-nav-story" href="#last-year">LAST YEAR</a>
+        <a id="txt-nav-company" href="#company">DAYONE SUPPLY</a>
+        <a id="txt-nav-materials" href="#why-jacket">WHY THIS JACKET</a>
+        <a id="txt-nav-poll" href="#poll-section">PICK ONE</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#poll-section" class="pill-counter">
+          <span class="dot-gold"></span>
+          <strong id="header-total-votes">0</strong>
+          <span id="txt-voted-label" class="txt-stone">voted</span>
+        </a>
+        <a id="txt-header-cta" href="#poll-section" class="btn-header">CHOOSE 1</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-tag">
+          <span class="dot-gold"></span>
+          <span id="txt-hero-tag">CLASS OF 2027 • FINAL YEAR FAREWELL EDITION</span>
+        </div>
+
+        <h1 id="txt-hero-title" class="hero-title">
+          LAST YEAR WITH YOUR DAY-ONE CREW. MAKE IT UNFORGETTABLE.
+        </h1>
+
+        <p id="txt-hero-sub" class="hero-sub">
+          Before boards split everyone up, we’re getting one heavy varsity jacket for Batch ’27—350 GSM premium biowashed cotton with your name as a custom sticker.
+        </p>
+
+        <div class="hero-live-pill">
+          <span class="dot-crimson"></span>
+          <span>
+            <strong id="hero-total-votes">0</strong>
+            <span id="txt-hero-voted-copy" class="txt-stone"> people have voted so far</span>
+          </span>
+          <span id="sync-status-indicator" class="sync-status-dot">
+            <span id="sync-status-dot" class="dot-local"></span>
+            <span id="sync-status-text">LOCAL</span>
+          </span>
+        </div>
+
+        <div class="hero-ctas">
+          <a href="#poll-section" class="btn-primary">
+            <span id="txt-cta-pick">PICK YOUR JACKET</span>
+            <span>→</span>
+          </a>
+          <a href="#last-year" class="btn-secondary">
+            <span id="txt-cta-scroll">SCROLL STORY</span>
+            <span>↓</span>
+          </a>
+          <button type="button" id="open-studio-btn" class="btn-secondary" style="cursor:pointer;">
+            <span>CREATOR STUDIO</span>
+          </button>
+        </div>
+
+        <div class="hero-meta">
+          <span id="txt-hero-meta-left">350 GSM PREMIUM BIOWASHED COTTON • CUSTOM NAME STICKER</span>
+          <span id="txt-hero-meta-right">1 OPTION PER PERSON • CHANGE PICK ANYTIME</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER STRIP -->
+    <div class="ticker-bar" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span id="txt-ticker-1" class="txt-gold">LAST YEAR TOGETHER</span>
+          <span class="txt-crimson">///</span>
+          <span id="txt-ticker-2">30-MINUTE CLASSES &amp; NON-STOP LUNCH TALKS</span>
+          <span class="txt-crimson">///</span>
+          <span id="txt-ticker-3" class="txt-gold">350 GSM PREMIUM BIOWASHED COTTON</span>
+          <span class="txt-crimson">///</span>
+          <span id="txt-ticker-4">NAME STICKER • BATCH '27</span>
+          <span class="txt-crimson">///</span>
+          <span id="txt-ticker-5">1 CHOICE PER PERSON</span>
+          <span class="txt-crimson">///</span>
+        </div>
+        <div class="ticker-group">
+          <span id="txt-ticker-1-dup" class="txt-gold">LAST YEAR TOGETHER</span>
+          <span class="txt-crimson">///</span>
+          <span id="txt-ticker-2-dup">30-MINUTE CLASSES &amp; NON-STOP LUNCH TALKS</span>
+          <span class="txt-crimson">///</span>
+          <span id="txt-ticker-3-dup" class="txt-gold">350 GSM PREMIUM BIOWASHED COTTON</span>
+          <span class="txt-crimson">///</span>
+          <span id="txt-ticker-4-dup">NAME STICKER • BATCH '27</span>
+          <span class="txt-crimson">///</span>
+          <span id="txt-ticker-5-dup">1 CHOICE PER PERSON</span>
+          <span class="txt-crimson">///</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 // LAST YEAR STORY -->
+    <section id="last-year" class="section-block">
+      <div class="container">
+        <div class="section-divider">
+          <span id="txt-story-divider" class="section-label">01 // LAST YEAR WITH FRIENDS</span>
+          <span class="section-line"></span>
+        </div>
+
+        <div class="story-grid">
+          <div>
+            <p id="txt-story-eyebrow" class="eyebrow-gold">BATCH ’27 • FINAL YEAR</p>
+            <h2 id="txt-story-heading" class="section-heading">
+              30-minute classes dragged—then lunch turned into the best part of the day.
+            </h2>
+
+            <div class="quote-card">
+              <p id="txt-story-quote" class="quote-text">
+                “It hits harder this year knowing these rows, these tiffins, and these nonstop laughs won’t repeat the exact same way again.”
+              </p>
+              <span id="txt-story-caption" class="quote-caption">ONE LAST YEAR TOGETHER</span>
+            </div>
+          </div>
+
+          <div class="story-paragraphs">
+            <p id="txt-story-p1">
+              Half the day was sitting through 30-minute classes, passing quick jokes across desks, making fun of each other’s expressions, and biting our lips trying not to laugh out loud at the worst possible moment.
+            </p>
+            <p id="txt-story-p2">
+              The second the lunch bell rang, everything came alive—opening tiffins together, trading bites, roasting each other in the corridors, and talking nonstop about random stories that only our group finds hilarious.
+            </p>
+            <p id="txt-story-p3">
+              This is our last year with this crew before exams and new paths pull everyone apart. Having a varsity jacket with your name sticker on it keeps these memories close long after the final bell.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // COMPANY SECTION -->
+    <section id="company" class="section-block section-alt">
+      <div class="container">
+        <div class="section-divider">
+          <span id="txt-company-divider" class="section-label">02 // WHO IS MAKING IT</span>
+          <span class="section-line"></span>
+        </div>
+
+        <div class="story-grid">
+          <div>
+            <p id="txt-company-eyebrow" class="eyebrow-gold">BATCH ’27 • PRODUCTION PARTNER</p>
+            <h2 id="txt-company-heading" class="section-heading">
+              DayOne Supply Inc. is producing this farewell run.
+            </h2>
+
+            <div class="quote-card">
+              <p id="txt-company-quote" class="quote-text">
+                “Built for the crew that turned ordinary school days into stories we’ll still tell years later.”
+              </p>
+              <span id="txt-company-caption" class="quote-caption">DAYONE SUPPLY INC.</span>
+            </div>
+          </div>
+
+          <div class="story-paragraphs">
+            <p id="txt-company-p1">
+              The company making this farewell edition is DayOne Supply Inc., handling garment sourcing, finishing checks, and batch coordination for Class of 2027.
+            </p>
+            <p id="txt-company-p2">
+              DayOne Supply Inc. focuses on heavyweight varsity silhouettes with clean panel alignment and crisp heat-press name stickers—no embroidery, just a sharp sticker finish.
+            </p>
+            <p id="txt-company-p3">
+              Every unit is grouped by the poll and size chart before final dispatch so the batch stays aligned.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RED RISK DISCLAIMER BOX -->
+    <div class="risk-disclaimer-wrap">
+      <div class="container">
+        <div class="risk-box-red" role="note">
+          <span id="txt-risk-badge" class="risk-badge">BUY AT YOUR OWN RISK</span>
+          <span id="txt-risk-text">
+            Batch pre-orders and custom name sticker runs carry production, sizing, and timing risks—buy at your own risk and double-check your size chart before confirming.
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 // MATERIALS & CHARACTERISTICS -->
+    <section id="why-jacket" class="section-block section-alt">
+      <div class="container">
+        <div class="section-divider">
+          <span id="txt-materials-divider" class="section-label">03 // WHY THIS JACKET</span>
+          <span class="section-line"></span>
+        </div>
+
+        <div class="specs-top">
+          <div>
+            <h2 id="txt-jacket-heading" class="section-heading">
+              Heavyweight feel. Your name sticker. Made to keep.
+            </h2>
+            <p id="txt-jacket-sub" class="specs-sub">
+              Crafted from 350 GSM premium biowashed cotton with a custom vinyl/heat-press name sticker—structured panels, clean rib trim, and everyday wearability after school ends.
+            </p>
+          </div>
+        </div>
+
+        <div class="specs-grid">
+          <div class="preview-card">
+            <div class="preview-top">
+              <span id="txt-stitch-label">NAME STICKER PREVIEW</span>
+              <span id="txt-stitch-badge" class="badge-mini">BATCH '27</span>
+            </div>
+
+            <div class="svg-wrap">
+              <svg viewBox="0 0 360 300" role="img" aria-label="Varsity jacket with live name sticker preview">
+                <path d="M98 64 L42 114 L22 232 L56 240 L84 148 L98 132 Z" fill="#f5f2eb" stroke="#282830" stroke-width="2" />
+                <path d="M22 232 L56 240 L52 258 L18 250 Z" fill="#141417" />
+                <line x1="20" y1="241" x2="54" y2="249" stroke="#c83737" stroke-width="2.5" />
+                <path d="M262 64 L318 114 L338 232 L304 240 L276 148 L262 132 Z" fill="#f5f2eb" stroke="#282830" stroke-width="2" />
+                <path d="M338 232 L304 240 L308 258 L342 250 Z" fill="#141417" />
+                <line x1="340" y1="241" x2="306" y2="249" stroke="#c83737" stroke-width="2.5" />
+                <path d="M98 64 Q180 82 262 64 L272 256 L88 256 Z" fill="#18181e" stroke="#2f2f38" stroke-width="2" />
+                <path d="M132 50 Q180 74 228 50 L220 68 Q180 88 140 68 Z" fill="#0B0909" />
+                <path d="M136 56 Q180 78 224 56" fill="none" stroke="#e6b450" stroke-width="1.8" />
+                <line x1="180" y1="74" x2="180" y2="256" stroke="#2f2f38" stroke-width="2" />
+                <circle cx="180" cy="102" r="3" fill="#e6b450" />
+                <circle cx="180" cy="138" r="3" fill="#e6b450" />
+                <circle cx="180" cy="174" r="3" fill="#e6b450" />
+                <circle cx="180" cy="210" r="3" fill="#e6b450" />
+                <rect x="88" y="248" width="184" height="18" rx="3" fill="#0B0909" />
+                <line x1="90" y1="254" x2="270" y2="254" stroke="#f5f2eb" stroke-width="1.5" />
+                <line x1="90" y1="260" x2="270" y2="260" stroke="#c83737" stroke-width="2" />
+                <g transform="translate(108, 110)">
+                  <text x="0" y="10" fill="#9e9990" font-family="monospace" font-size="8" letter-spacing="1.2">CLASS OF '27</text>
+                  <text id="svg-name-stitch" x="0" y="26" fill="#e6b450" font-family="sans-serif" font-weight="800" font-size="13" letter-spacing="0.6">YOUR NAME</text>
+                </g>
+                <g transform="translate(204, 104)">
+                  <rect x="0" y="0" width="42" height="34" rx="6" fill="#c83737" />
+                  <text x="21" y="23" text-anchor="middle" fill="#f5f2eb" font-family="sans-serif" font-weight="800" font-size="16">'27</text>
+                </g>
+                <line x1="112" y1="192" x2="128" y2="226" stroke="#f5f2eb" stroke-width="3" stroke-linecap="round" />
+                <line x1="248" y1="192" x2="232" y2="226" stroke="#f5f2eb" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div class="preview-bottom">
+              <span id="txt-stitch-hint">TYPE YOUR NAME IN INFO</span>
+              <span id="txt-stitch-spec" class="txt-cream">CUSTOM NAME STICKER</span>
+            </div>
+          </div>
+
+          <div class="reasons-stack">
+            <div class="reason-card">
+              <span class="reason-num num-crimson">01</span>
+              <div>
+                <h3 id="txt-reason1-title">350 GSM Premium Biowashed Cotton</h3>
+                <p id="txt-reason1-desc">
+                  Heavyweight 350 GSM biowashed cotton gives the jacket rich structure, smooth surface handfeel, and natural pill resistance.
+                </p>
+              </div>
+            </div>
+
+            <div class="reason-card">
+              <span class="reason-num num-gold">02</span>
+              <div>
+                <h3 id="txt-reason2-title">Custom Name Sticker</h3>
+                <p id="txt-reason2-desc">
+                  Applied as a clean vinyl/heat-press name sticker—not embroidered—so it stays sharp and personal without heavy backing.
+                </p>
+              </div>
+            </div>
+
+            <div class="reason-card">
+              <span class="reason-num num-crimson">03</span>
+              <div>
+                <h3 id="txt-reason3-title">Wearable Outside School</h3>
+                <p id="txt-reason3-desc">
+                  Snap-front closure, striped knit trims, and panelled sleeves hold their shape across campus, travel, and reunions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // POLL SECTION -->
+    <section id="poll-section" class="section-block" style="border-top: 1px solid var(--border-line);">
+      <div class="container">
+        <div class="section-divider">
+          <span id="txt-poll-divider" class="section-label">04 // PICK ONE JACKET</span>
+          <span class="section-line"></span>
+        </div>
+
+        <div class="poll-header">
+          <div>
+            <h2 id="txt-poll-heading" class="section-heading">Choose one jacket option.</h2>
+            <p id="txt-poll-sub" class="specs-sub">
+              Only 1 option per person. Tap any jacket card to pick it—you can change your decision anytime before or after choosing.
+            </p>
+          </div>
+
+          <div class="poll-badge">
+            <span class="dot-gold"></span>
+            <span id="txt-poll-badge">1 PICK PER PERSON • SWITCH ANYTIME</span>
+          </div>
+        </div>
+
+        <div id="jacket-grid" class="jacket-grid" role="radiogroup" aria-label="Select jacket option"></div>
+
+        <div class="voting-panel">
+          <!-- Live Vote Tally -->
+          <div class="tally-box">
+            <div class="tally-header" style="margin-bottom: 0; padding-bottom: 0; border-bottom: none;">
+              <div class="tally-title-wrap">
+                <span class="dot-gold"></span>
+                <span id="txt-tally-title">LIVE VOTE TALLY</span>
+              </div>
+              <div class="tally-meta-right">
+                <button type="button" id="manual-refresh-tally-btn" class="tally-refresh-btn" title="Refresh tally now">↻ Refresh</button>
+                <div class="tally-total">
+                  <span id="txt-tally-total-label">Total People Voted:</span> <strong id="tally-total-people">0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chest Print Section -->
+          <div id="chest-print-section" class="size-box">
+            <h3 id="txt-chest-print-heading" class="section-heading" style="font-size: 22px;">CHEST PRINT</h3>
+            <div class="size-chart-frame">
+              <img id="chest-print-img" src="" alt="Varsity Jacket Chest Print Alphabet" />
+            </div>
+            <p id="txt-chest-print-note" class="chest-print-note">
+              Your 1st letter will be printed with your 1st name inside it.
+            </p>
+          </div>
+
+          <!-- Size Section -->
+          <div id="size-section" class="size-box">
+            <h3 id="txt-size-chart-heading" class="section-heading" style="font-size: 22px;">Size</h3>
+            <div class="size-chart-frame">
+              <img id="size-chart-img" src="" alt="Varsity Jacket Size Chart" />
+            </div>
+            <div id="size-mcq-grid" class="size-mcq-grid" role="radiogroup" aria-label="Select jacket size"></div>
+          </div>
+
+          <!-- Info Form -->
+          <form id="jacket-vote-form" novalidate class="form-grid">
+            <div>
+              <div class="selected-status-pill">
+                <span id="txt-info-badge">INFO</span>
+                <span id="form-confirmed-badge" class="saved-badge hidden">SAVED</span>
+              </div>
+
+              <p id="txt-selected-label" class="eyebrow-gold" style="margin-top: 16px;">YOUR SELECTED JACKET</p>
+              <p id="selected-jacket-title" class="selected-title-display">No jacket chosen yet</p>
+
+              <div class="info-summary-card">
+                <div class="info-summary-row">
+                  <span class="txt-stone">NAME</span>
+                  <strong id="summary-name" class="txt-cream">—</strong>
+                </div>
+                <div class="info-summary-row">
+                  <span class="txt-stone">JACKET</span>
+                  <strong id="summary-jacket" class="txt-gold">Not selected</strong>
+                </div>
+                <div class="info-summary-row">
+                  <span class="txt-stone">SIZE</span>
+                  <strong id="summary-size" class="txt-cream">Not selected</strong>
+                </div>
+                <div class="info-summary-row">
+                  <span class="txt-stone">COMMENT</span>
+                  <strong id="summary-comment" class="txt-stone" style="text-align: right; max-width: 62%;">—</strong>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="field-group">
+                <label for="voter-name" class="field-label">
+                  <span id="txt-name-label">Full Name (First + Last)</span> <span class="txt-crimson">* Compulsory</span>
+                </label>
+                <input
+                  type="text"
+                  id="voter-name"
+                  required
+                  maxlength="50"
+                  placeholder="Enter your full name..."
+                  class="text-input"
+                />
+                <p id="voter-name-error" class="error-msg hidden">
+                  Please enter your full name (First + Last) so it doesn't clash with classmates.
+                </p>
+              </div>
+
+              <div class="field-group">
+                <label for="voter-comment" class="field-label">
+                  <span id="txt-comment-label">Comment</span> <span class="txt-stone" style="font-weight: 400;">(Optional)</span>
+                </label>
+                <textarea
+                  id="voter-comment"
+                  rows="2"
+                  maxlength="240"
+                  placeholder="Any optional comment or note..."
+                  class="text-area"
+                ></textarea>
+                <div id="comment-note-box" class="comment-note-box" role="note">
+                  <span id="txt-comment-note">Note: Please double-check your name spelling and size before confirming. Changes won't be possible once the bulk order is placed.</span>
+                </div>
+              </div>
+
+              <div class="submit-row">
+                <button type="submit" id="submit-choice-btn" class="btn-submit">
+                  Confirm My Vote
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Mode of Payment Box -->
+        <div id="payment-mode-box" class="payment-mode-box" role="region" aria-labelledby="txt-payment-title">
+          <div class="payment-mode-head">
+            <span class="dot-gold"></span>
+            <span id="txt-payment-title">MODE OF PAYMENT</span>
+          </div>
+          <p id="txt-payment-body" class="payment-mode-body">
+            Payment will be collected separately via UPI (GPay / PhonePe / Paytm) or Cash once voting closes. Please add your Name + Size in the payment note so your order is tracked accurately.
+          </p>
+        </div>
+
+        <!-- CREATOR STUDIO -->
+        <div id="creator-studio" class="creator-studio hidden">
+          <div class="studio-top">
+            <div>
+              <span class="eyebrow-gold">CREATOR STUDIO // UNLOCKED</span>
+              <h3 class="section-heading" style="font-size: 24px;">Edit Every Text, Upload Images, Export Embedded JSON</h3>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+              <span id="json-size-indicator" class="json-size-note">JSON ~0 KB</span>
+              <button type="button" id="add-jacket-btn" class="btn-sm btn-gold">+ Add Jacket</button>
+              <button type="button" id="lock-studio-btn" class="btn-sm btn-dark">Lock</button>
+            </div>
+          </div>
+
+          <!-- Sync Config -->
+          <div class="studio-block">
+            <div class="studio-block-head">
+              <span class="eyebrow-gold" style="margin: 0;">GOOGLE APPS SCRIPT &amp; SHARED CONFIG SYNC</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <button type="button" id="sync-now-btn" class="btn-sm btn-dark">Sync Tally Now</button>
+                <button type="button" id="sync-config-btn" class="btn-sm btn-dark">Sync Shared Config</button>
+              </div>
+            </div>
+            <div class="studio-grid-2" style="margin-bottom: 0;">
+              <div>
+                <label for="edit-script-url" class="studio-mini-label">Google Apps Script Web App URL</label>
+                <input type="text" id="edit-script-url" class="studio-input" placeholder="https://script.google.com/macros/s/.../exec" />
+              </div>
+              <div>
+                <label for="edit-config-url" class="studio-mini-label">Shared Config JSON URL</label>
+                <input type="text" id="edit-config-url" class="studio-input" placeholder="./site-config.json" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 1. COMPLETE TEXT EDITOR -->
+          <div class="studio-block">
+            <div class="studio-block-head">
+              <span class="eyebrow-gold" style="margin: 0;">1. EDIT EVERY SINGLE TEXT ELEMENT</span>
+              <button type="button" id="reset-text-btn" class="btn-sm btn-dark">Reset Default Text</button>
+            </div>
+
+            <div class="studio-grid-3">
+              <div><label for="edit-brand-name" class="studio-mini-label">Header Brand</label><input id="edit-brand-name" type="text" class="studio-input" /></div>
+              <div><label for="edit-voted-label" class="studio-mini-label">Header Voted Label</label><input id="edit-voted-label" type="text" class="studio-input" /></div>
+              <div><label for="edit-header-cta" class="studio-mini-label">Header CTA</label><input id="edit-header-cta" type="text" class="studio-input" /></div>
+            </div>
+
+            <div class="studio-grid-2">
+              <div><label for="edit-nav-story" class="studio-mini-label">Nav 1 (Story)</label><input id="edit-nav-story" type="text" class="studio-input" /></div>
+              <div><label for="edit-nav-company" class="studio-mini-label">Nav 2 (Company)</label><input id="edit-nav-company" type="text" class="studio-input" /></div>
+              <div><label for="edit-nav-materials" class="studio-mini-label">Nav 3 (Materials)</label><input id="edit-nav-materials" type="text" class="studio-input" /></div>
+              <div><label for="edit-nav-poll" class="studio-mini-label">Nav 4 (Poll)</label><input id="edit-nav-poll" type="text" class="studio-input" /></div>
+            </div>
+
+            <div class="studio-grid-2">
+              <div><label for="edit-hero-tag" class="studio-mini-label">Hero Tag</label><input id="edit-hero-tag" type="text" class="studio-input" /></div>
+              <div><label for="edit-hero-voted-copy" class="studio-mini-label">Hero Voted Copy</label><input id="edit-hero-voted-copy" type="text" class="studio-input" /></div>
+            </div>
+            <div style="margin-bottom: 14px;"><label for="edit-hero-title" class="studio-mini-label">Hero Headline</label><input id="edit-hero-title" type="text" class="studio-input" /></div>
+            <div style="margin-bottom: 14px;"><label for="edit-hero-sub" class="studio-mini-label">Hero Subheadline</label><textarea id="edit-hero-sub" rows="2" class="studio-textarea"></textarea></div>
+            <div class="studio-grid-3">
+              <div><label for="edit-cta-pick" class="studio-mini-label">CTA Pick Button</label><input id="edit-cta-pick" type="text" class="studio-input" /></div>
+              <div><label for="edit-cta-scroll" class="studio-mini-label">CTA Scroll Button</label><input id="edit-cta-scroll" type="text" class="studio-input" /></div>
+              <div><label for="edit-hero-meta-left" class="studio-mini-label">Hero Meta Left</label><input id="edit-hero-meta-left" type="text" class="studio-input" /></div>
+            </div>
+            <div style="margin-bottom: 14px;"><label for="edit-hero-meta-right" class="studio-mini-label">Hero Meta Right</label><input id="edit-hero-meta-right" type="text" class="studio-input" /></div>
+
+            <div class="studio-grid-3">
+              <div><label for="edit-ticker-1" class="studio-mini-label">Ticker 1</label><input id="edit-ticker-1" type="text" class="studio-input" /></div>
+              <div><label for="edit-ticker-2" class="studio-mini-label">Ticker 2</label><input id="edit-ticker-2" type="text" class="studio-input" /></div>
+              <div><label for="edit-ticker-3" class="studio-mini-label">Ticker 3</label><input id="edit-ticker-3" type="text" class="studio-input" /></div>
+              <div><label for="edit-ticker-4" class="studio-mini-label">Ticker 4</label><input id="edit-ticker-4" type="text" class="studio-input" /></div>
+              <div><label for="edit-ticker-5" class="studio-mini-label">Ticker 5</label><input id="edit-ticker-5" type="text" class="studio-input" /></div>
+            </div>
+
+            <div class="studio-grid-3">
+              <div><label for="edit-story-divider" class="studio-mini-label">01 Divider</label><input id="edit-story-divider" type="text" class="studio-input" /></div>
+              <div><label for="edit-story-eyebrow" class="studio-mini-label">01 Eyebrow</label><input id="edit-story-eyebrow" type="text" class="studio-input" /></div>
+              <div><label for="edit-story-caption" class="studio-mini-label">01 Quote Caption</label><input id="edit-story-caption" type="text" class="studio-input" /></div>
+            </div>
+            <div class="studio-grid-2">
+              <div><label for="edit-story-heading" class="studio-mini-label">01 Heading</label><textarea id="edit-story-heading" rows="2" class="studio-textarea"></textarea></div>
+              <div><label for="edit-story-quote" class="studio-mini-label">01 Quote</label><textarea id="edit-story-quote" rows="2" class="studio-textarea"></textarea></div>
+            </div>
+            <div class="studio-grid-3">
+              <div><label for="edit-story-p1" class="studio-mini-label">01 Paragraph 1</label><textarea id="edit-story-p1" rows="3" class="studio-textarea"></textarea></div>
+              <div><label for="edit-story-p2" class="studio-mini-label">01 Paragraph 2</label><textarea id="edit-story-p2" rows="3" class="studio-textarea"></textarea></div>
+              <div><label for="edit-story-p3" class="studio-mini-label">01 Paragraph 3</label><textarea id="edit-story-p3" rows="3" class="studio-textarea"></textarea></div>
+            </div>
+
+            <div class="studio-grid-3">
+              <div><label for="edit-company-divider" class="studio-mini-label">02 Divider</label><input id="edit-company-divider" type="text" class="studio-input" /></div>
+              <div><label for="edit-company-eyebrow" class="studio-mini-label">02 Eyebrow</label><input id="edit-company-eyebrow" type="text" class="studio-input" /></div>
+              <div><label for="edit-company-caption" class="studio-mini-label">02 Quote Caption</label><input id="edit-company-caption" type="text" class="studio-input" /></div>
+            </div>
+            <div class="studio-grid-2">
+              <div><label for="edit-company-heading" class="studio-mini-label">02 Heading</label><textarea id="edit-company-heading" rows="2" class="studio-textarea"></textarea></div>
+              <div><label for="edit-company-quote" class="studio-mini-label">02 Quote</label><textarea id="edit-company-quote" rows="2" class="studio-textarea"></textarea></div>
+            </div>
+            <div class="studio-grid-3">
+              <div><label for="edit-company-p1" class="studio-mini-label">02 Paragraph 1</label><textarea id="edit-company-p1" rows="3" class="studio-textarea"></textarea></div>
+              <div><label for="edit-company-p2" class="studio-mini-label">02 Paragraph 2</label><textarea id="edit-company-p2" rows="3" class="studio-textarea"></textarea></div>
+              <div><label for="edit-company-p3" class="studio-mini-label">02 Paragraph 3</label><textarea id="edit-company-p3" rows="3" class="studio-textarea"></textarea></div>
+            </div>
+
+            <div class="studio-grid-2">
+              <div><label for="edit-risk-badge" class="studio-mini-label">Risk Badge</label><input id="edit-risk-badge" type="text" class="studio-input" /></div>
+              <div><label for="edit-risk-text" class="studio-mini-label">Risk Disclaimer</label><textarea id="edit-risk-text" rows="2" class="studio-textarea"></textarea></div>
+            </div>
+
+            <div class="studio-grid-3">
+              <div><label for="edit-materials-divider" class="studio-mini-label">03 Divider</label><input id="edit-materials-divider" type="text" class="studio-input" /></div>
+              <div><label for="edit-stitch-label" class="studio-mini-label">Sticker Label</label><input id="edit-stitch-label" type="text" class="studio-input" /></div>
+              <div><label for="edit-stitch-badge" class="studio-mini-label">Sticker Badge</label><input id="edit-stitch-badge" type="text" class="studio-input" /></div>
+            </div>
+            <div class="studio-grid-2">
+              <div><label for="edit-jacket-heading" class="studio-mini-label">03 Heading</label><textarea id="edit-jacket-heading" rows="2" class="studio-textarea"></textarea></div>
+              <div><label for="edit-jacket-sub" class="studio-mini-label">03 Subtext</label><textarea id="edit-jacket-sub" rows="2" class="studio-textarea"></textarea></div>
+            </div>
+            <div class="studio-grid-2">
+              <div><label for="edit-stitch-hint" class="studio-mini-label">Sticker Hint</label><input id="edit-stitch-hint" type="text" class="studio-input" /></div>
+              <div><label for="edit-stitch-spec" class="studio-mini-label">Sticker Spec</label><input id="edit-stitch-spec" type="text" class="studio-input" /></div>
+            </div>
+            <div class="studio-grid-3">
+              <div>
+                <label for="edit-reason1-title" class="studio-mini-label">Reason 1 Title</label>
+                <input id="edit-reason1-title" type="text" class="studio-input" style="margin-bottom:6px;" />
+                <textarea id="edit-reason1-desc" rows="2" class="studio-textarea"></textarea>
+              </div>
+              <div>
+                <label for="edit-reason2-title" class="studio-mini-label">Reason 2 Title</label>
+                <input id="edit-reason2-title" type="text" class="studio-input" style="margin-bottom:6px;" />
+                <textarea id="edit-reason2-desc" rows="2" class="studio-textarea"></textarea>
+              </div>
+              <div>
+                <label for="edit-reason3-title" class="studio-mini-label">Reason 3 Title</label>
+                <input id="edit-reason3-title" type="text" class="studio-input" style="margin-bottom:6px;" />
+                <textarea id="edit-reason3-desc" rows="2" class="studio-textarea"></textarea>
+              </div>
+            </div>
+
+            <div class="studio-grid-3">
+              <div><label for="edit-poll-divider" class="studio-mini-label">04 Divider</label><input id="edit-poll-divider" type="text" class="studio-input" /></div>
+              <div><label for="edit-poll-heading" class="studio-mini-label">04 Heading</label><input id="edit-poll-heading" type="text" class="studio-input" /></div>
+              <div><label for="edit-poll-badge" class="studio-mini-label">04 Badge</label><input id="edit-poll-badge" type="text" class="studio-input" /></div>
+            </div>
+            <div class="studio-grid-3">
+              <div><label for="edit-poll-sub" class="studio-mini-label">04 Subtext</label><textarea id="edit-poll-sub" rows="2" class="studio-textarea"></textarea></div>
+              <div><label for="edit-tally-title" class="studio-mini-label">Tally Title</label><input id="edit-tally-title" type="text" class="studio-input" /></div>
+              <div><label for="edit-tally-total-label" class="studio-mini-label">Tally Total Label</label><input id="edit-tally-total-label" type="text" class="studio-input" /></div>
+            </div>
+            <div class="studio-grid-3">
+              <div><label for="edit-chest-print-heading" class="studio-mini-label">Chest Print Heading</label><input id="edit-chest-print-heading" type="text" class="studio-input" /></div>
+              <div><label for="edit-chest-print-note" class="studio-mini-label">Chest Print Note</label><input id="edit-chest-print-note" type="text" class="studio-input" /></div>
+              <div><label for="edit-size-chart-heading" class="studio-mini-label">Size Chart Heading</label><input id="edit-size-chart-heading" type="text" class="studio-input" /></div>
+            </div>
+            <div class="studio-grid-3">
+              <div><label for="edit-info-badge" class="studio-mini-label">Info Badge</label><input id="edit-info-badge" type="text" class="studio-input" /></div>
+              <div><label for="edit-selected-label" class="studio-mini-label">Selected Label</label><input id="edit-selected-label" type="text" class="studio-input" /></div>
+              <div><label for="edit-submit-btn" class="studio-mini-label">Submit Button Text</label><input id="edit-submit-btn" type="text" class="studio-input" /></div>
+            </div>
+            <div class="studio-grid-2">
+              <div><label for="edit-name-label" class="studio-mini-label">Name Field Label</label><input id="edit-name-label" type="text" class="studio-input" /></div>
+              <div><label for="edit-comment-label" class="studio-mini-label">Comment Field Label</label><input id="edit-comment-label" type="text" class="studio-input" /></div>
+            </div>
+            <div class="studio-grid-2">
+              <div><label for="edit-comment-note" class="studio-mini-label">Comment Note</label><textarea id="edit-comment-note" rows="2" class="studio-textarea"></textarea></div>
+              <div><label for="edit-footer-right" class="studio-mini-label">Footer Right Text</label><input id="edit-footer-right" type="text" class="studio-input" /></div>
+            </div>
+            <div class="studio-grid-2" style="margin-bottom:0;">
+              <div><label for="edit-payment-title" class="studio-mini-label">Payment Box Title</label><input id="edit-payment-title" type="text" class="studio-input" /></div>
+              <div><label for="edit-payment-body" class="studio-mini-label">Payment Box Body</label><textarea id="edit-payment-body" rows="2" class="studio-textarea"></textarea></div>
+            </div>
+          </div>
+
+          <!-- 2. JACKETS WITH FRONT/BACK IMAGE UPLOAD -->
+          <div class="studio-block">
+            <div class="studio-block-head">
+              <span class="eyebrow-gold" style="margin: 0;">2. JACKETS (UPLOAD FRONT &amp; BACK IMAGES EMBEDDED IN JSON)</span>
+              <button type="button" id="reset-jackets-btn" class="btn-sm btn-dark">Reset Default Jackets</button>
+            </div>
+            <div id="creator-jacket-list" class="studio-grid-2" style="margin-bottom: 0;"></div>
+          </div>
+
+          <!-- 3. CHEST PRINT & SIZE CHART UPLOADS -->
+          <div class="studio-block">
+            <div class="studio-block-head">
+              <span class="eyebrow-gold" style="margin: 0;">3. CHEST PRINT, SIZE CHART &amp; MCQ SIZES</span>
+            </div>
+            <div class="studio-grid-3" style="margin-bottom: 0;">
+              <div class="cj-card">
+                <label for="edit-chest-print-url" class="studio-mini-label">Chest Print Image URL / Data</label>
+                <input id="edit-chest-print-url" type="text" class="studio-input" />
+                <label for="upload-chest-print-file" class="studio-mini-label" style="margin-top:8px;">Upload Chest Print File</label>
+                <input id="upload-chest-print-file" type="file" accept="image/*" class="file-input-sm" />
+                <img id="preview-chest-print-thumb" src="" alt="Chest Print Preview" style="width:100%;height:86px;object-fit:contain;margin-top:8px;border-radius:6px;background:#fff;" />
+              </div>
+              <div class="cj-card">
+                <label for="edit-size-chart-url" class="studio-mini-label">Size Chart Image URL / Data</label>
+                <input id="edit-size-chart-url" type="text" class="studio-input" />
+                <label for="upload-size-chart-file" class="studio-mini-label" style="margin-top:8px;">Upload Size Chart File</label>
+                <input id="upload-size-chart-file" type="file" accept="image/*" class="file-input-sm" />
+                <img id="preview-size-chart-thumb" src="" alt="Size Chart Preview" style="width:100%;height:86px;object-fit:contain;margin-top:8px;border-radius:6px;background:#fff;" />
+              </div>
+              <div class="cj-card">
+                <label for="edit-size-options" class="studio-mini-label">MCQ Sizes (Comma-separated)</label>
+                <input id="edit-size-options" type="text" class="studio-input" />
+                <p class="txt-stone" style="font-size:11px;margin:10px 0 0;">
+                  Uploaded images are compressed &amp; embedded inside <code>site-config.json</code> so anyone importing or hosting that JSON sees your exact pictures.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Save & JSON Export -->
+          <div class="studio-block" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" id="save-studio-btn" class="btn-sm btn-gold" style="padding: 11px 16px;">Save All Changes</button>
+              <button type="button" id="download-config-btn" class="btn-sm btn-gold" style="padding: 11px 14px;">Download JSON</button>
+              <button type="button" id="import-config-btn" class="btn-sm btn-dark" style="padding: 11px 14px;">Import JSON</button>
+              <input type="file" id="import-config-file" accept=".json,application/json" class="hidden" />
+              <button type="button" id="copy-config-btn" class="btn-sm btn-dark" style="padding: 11px 14px;">Copy Config JSON</button>
+              <button type="button" id="export-csv-btn" class="btn-sm btn-crimson" style="padding: 11px 14px;">Export CSV</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <label for="studio-pass-change" class="studio-mini-label" style="margin: 0;">Passcode:</label>
+              <input type="password" id="studio-pass-change" maxlength="24" class="studio-input" style="width: 110px;" />
+            </div>
+          </div>
+
+          <!-- Local Entries -->
+          <div class="studio-block" style="margin-bottom: 0;">
+            <div class="studio-block-head">
+              <span class="eyebrow-gold" style="margin: 0;">4. LOCAL RECORDED INFO ENTRIES</span>
+              <span class="txt-stone" style="font-family: var(--font-mono); font-size: 11px;">
+                Entries on this device: <strong id="studio-entry-count" class="txt-cream">0</strong>
+              </span>
+            </div>
+            <div id="studio-responses-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <button type="button" id="footer-creator-badge" class="footer-secret-btn">
+        CLASS OF 2027 • FAREWELL VARSITY
+      </button>
+      <span id="txt-footer-right">350 GSM PREMIUM BIOWASHED COTTON • CUSTOM NAME STICKER</span>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span id="lightbox-tag" class="eyebrow-gold">FRONT &amp; BACK VIEW</span>
+          <h3 id="lightbox-title" class="section-heading" style="font-size: 22px;">Jacket Design</h3>
+          <p id="lightbox-desc" class="txt-stone" style="font-size: 13px; margin: 6px 0 0;"></p>
+        </div>
+        <button type="button" id="close-lightbox-btn" class="btn-sm btn-dark">Close ✕</button>
+      </div>
+
+      <div id="lightbox-images-grid" class="lightbox-images">
+        <div class="lb-pane">
+          <span class="studio-mini-label">FRONT VIEW</span>
+          <img id="lightbox-front-img" src="" alt="Jacket Front View" />
+        </div>
+        <div id="lightbox-back-wrap" class="lb-pane hidden">
+          <span class="studio-mini-label txt-gold">BACK VIEW</span>
+          <img id="lightbox-back-img" src="" alt="Jacket Back View" />
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-line);">
+        <span class="txt-stone" style="font-family: var(--font-mono); font-size: 11px;">1 option per person • Switch anytime</span>
+        <button type="button" id="lightbox-pick-btn" class="btn-sm btn-crimson" style="padding: 10px 18px;">Pick This Jacket</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSCODE MODAL -->
+  <div id="passcode-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="passcode-title">
+    <form id="passcode-form" class="modal-card modal-card-sm">
+      <span class="eyebrow-gold">CREATOR STUDIO</span>
+      <h3 id="passcode-title" class="section-heading" style="font-size: 20px; margin-bottom: 6px;">Enter Passcode</h3>
+      <p class="txt-stone" style="font-size: 12px; margin: 0 0 14px;">Enter passcode (default: 0000 or 2027).</p>
+      <input type="password" id="passcode-input" placeholder="Passcode..." class="text-input" style="margin-bottom: 10px;" />
+      <p id="passcode-error" class="error-msg hidden" style="margin-bottom: 10px;">Incorrect passcode.</p>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" id="passcode-cancel" class="btn-sm btn-dark">Cancel</button>
+        <button type="submit" class="btn-sm btn-gold">Unlock</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast-box" role="status" aria-live="polite">
+    <div class="toast-pill">
+      <span class="dot-crimson"></span>
+      <span id="toast-msg">Updated</span>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const DEFAULT_APPS_SCRIPT_URL =
+        'https://script.google.com/macros/s/AKfycbzFE0dD_9AkrLbawBVqUaguZ-1WaplxrWFQUi8e71PVhj1zB9zRdTdQooI2FdBRFaz_nA/exec';
+      const DEFAULT_CONFIG_URL = './site-config.json';
+      const DEFAULT_SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'];
+
+      const STORAGE = {
+        scriptUrl: 'c27_varsity_script_url_v4',
+        configUrl: 'c27_varsity_config_url_v4',
+        voterId: 'c27_varsity_voter_id_v4',
+        text: 'c27_varsity_text_v4',
+        jackets: 'c27_varsity_jackets_v4',
+        sizeChart: 'c27_varsity_size_chart_v4',
+        chestPrint: 'c27_varsity_chest_print_v4',
+        sizes: 'c27_varsity_sizes_v4',
+        selected: 'c27_varsity_selected_v4',
+        selectedSize: 'c27_varsity_selected_size_v4',
+        name: 'c27_varsity_name_v4',
+        comment: 'c27_varsity_comment_v4',
+        confirmed: 'c27_varsity_confirmed_v4',
+        responses: 'c27_varsity_responses_v4',
+        passcode: 'c27_varsity_passcode_v4',
+      };
+
+      function makeJacketSvgUri(code, accentHex, panelHex, styleType) {
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340">
+            <rect width="480" height="340" fill="#141417"/>
+            <g transform="translate(26, 28)">
+              <text x="95" y="14" text-anchor="middle" fill="#9e9990" font-family="monospace" font-size="11" letter-spacing="2">FRONT</text>
+              <path d="M52 54 L14 96 L4 218 L34 224 L54 134 L62 120 Z" fill="${panelHex}" stroke="#282830" stroke-width="2"/>
+              <path d="M138 54 L176 96 L186 218 L156 224 L136 134 L128 120 Z" fill="${panelHex}" stroke="#282830" stroke-width="2"/>
+              <path d="M52 54 Q95 70 138 54 L146 248 L44 248 Z" fill="#1c1c21" stroke="#32323c" stroke-width="2"/>
+              <rect x="60" y="92" width="26" height="28" rx="4" fill="${accentHex}"/>
+              <text x="73" y="111" text-anchor="middle" fill="#f5f2eb" font-family="sans-serif" font-weight="800" font-size="13">${code}</text>
+            </g>
+            <g transform="translate(264, 28)">
+              <text x="95" y="14" text-anchor="middle" fill="#e6b450" font-family="monospace" font-size="11" letter-spacing="2">BACK</text>
+              <path d="M52 54 L14 96 L4 218 L34 224 L54 134 L62 120 Z" fill="${panelHex}" stroke="#282830" stroke-width="2"/>
+              <path d="M138 54 L176 96 L186 218 L156 224 L136 134 L128 120 Z" fill="${panelHex}" stroke="#282830" stroke-width="2"/>
+              <path d="M52 54 Q95 70 138 54 L146 248 L44 248 Z" fill="#1c1c21" stroke="#32323c" stroke-width="2"/>
+              <text x="95" y="160" text-anchor="middle" fill="${accentHex}" font-family="sans-serif" font-weight="900" font-size="34">${styleType === 'wings' ? 'W27' : '27'}</text>
+            </g>
+          </svg>
+        `;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+      }
+
+      const DEFAULT_SIZE_CHART_SVG = (() => {
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220">
+            <rect width="760" height="220" fill="#ffffff"/>
+            <text x="380" y="54" text-anchor="middle" fill="#141417" font-family="sans-serif" font-size="24" font-weight="800">VARSITY JACKET SIZE CHART (INCHES)</text>
+            <text x="380" y="106" text-anchor="middle" fill="#374151" font-family="monospace" font-size="14">S: 40" | M: 42" | L: 44" | XL: 46" | 2XL: 48" | 3XL: 50" | 4XL: 52"</text>
+            <text x="380" y="148" text-anchor="middle" fill="#6b7280" font-family="monospace" font-size="12">Upload your own size chart image inside Creator Studio</text>
+          </svg>
+        `;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+      })();
+
+      const DEFAULT_CHEST_PRINT_SVG = (() => {
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180">
+            <rect width="760" height="180" fill="#f5f2eb"/>
+            <text x="380" y="76" text-anchor="middle" fill="#141417" font-family="sans-serif" font-size="28" font-weight="900">CHEST PRINT MONOGRAM GUIDE</text>
+            <text x="380" y="118" text-anchor="middle" fill="#c83737" font-family="monospace" font-size="15">A–Z INITIAL + FIRST NAME STICKER • UPLOAD CUSTOM GUIDE IN STUDIO</text>
+          </svg>
+        `;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+      })();
+
+      const DEFAULT_TEXT = {
+        brandName: "BATCH '27 // FAREWELL",
+        navStory: 'LAST YEAR',
+        navCompany: 'DAYONE SUPPLY',
+        navMaterials: 'WHY THIS JACKET',
+        navPoll: 'PICK ONE',
+        votedLabel: 'voted',
+        headerCta: 'CHOOSE 1',
+        heroTag: 'CLASS OF 2027 • FINAL YEAR FAREWELL EDITION',
+        heroTitle: 'LAST YEAR WITH YOUR DAY-ONE CREW. MAKE IT UNFORGETTABLE.',
+        heroSub: 'Before boards split everyone up, we’re getting one heavy varsity jacket for Batch ’27—350 GSM premium biowashed cotton with your name as a custom sticker.',
+        heroVotedCopy: ' people have voted so far',
+        ctaPick: 'PICK YOUR JACKET',
+        ctaScroll: 'SCROLL STORY',
+        heroMetaLeft: '350 GSM PREMIUM BIOWASHED COTTON • CUSTOM NAME STICKER',
+        heroMetaRight: '1 OPTION PER PERSON • CHANGE PICK ANYTIME',
+        ticker1: 'LAST YEAR TOGETHER',
+        ticker2: '30-MINUTE CLASSES & NON-STOP LUNCH TALKS',
+        ticker3: '350 GSM PREMIUM BIOWASHED COTTON',
+        ticker4: "NAME STICKER • BATCH '27",
+        ticker5: '1 CHOICE PER PERSON',
+        storyDivider: '01 // LAST YEAR WITH FRIENDS',
+        storyEyebrow: 'BATCH ’27 • FINAL YEAR',
+        storyHeading: '30-minute classes dragged—then lunch turned into the best part of the day.',
+        storyQuote: '“It hits harder this year knowing these rows, these tiffins, and these nonstop laughs won’t repeat the exact same way again.”',
+        storyCaption: 'ONE LAST YEAR TOGETHER',
+        storyP1: 'Half the day was sitting through 30-minute classes, passing quick jokes across desks, making fun of each other’s expressions, and biting our lips trying not to laugh out loud at the worst possible moment.',
+        storyP2: 'The second the lunch bell rang, everything came alive—opening tiffins together, trading bites, roasting each other in the corridors, and talking nonstop about random stories that only our group finds hilarious.',
+        storyP3: 'This is our last year with this crew before exams and new paths pull everyone apart. Having a varsity jacket with your name sticker on it keeps these memories close long after the final bell.',
+        companyDivider: '02 // WHO IS MAKING IT',
+        companyEyebrow: 'BATCH ’27 • PRODUCTION PARTNER',
+        companyHeading: 'DayOne Supply Inc. is producing this farewell run.',
+        companyQuote: '“Built for the crew that turned ordinary school days into stories we’ll still tell years later.”',
+        companyCaption: 'DAYONE SUPPLY INC.',
+        companyP1: 'The company making this farewell edition is DayOne Supply Inc., handling garment sourcing, finishing checks, and batch coordination for Class of 2027.',
+        companyP2: 'DayOne Supply Inc. focuses on heavyweight varsity silhouettes with clean panel alignment and crisp heat-press name stickers—no embroidery, just a sharp sticker finish.',
+        companyP3: 'Every unit is grouped by the poll and size chart before final dispatch so the batch stays aligned.',
+        riskBadge: 'BUY AT YOUR OWN RISK',
+        riskText: 'Batch pre-orders and custom name sticker runs carry production, sizing, and timing risks—buy at your own risk and double-check your size chart before confirming.',
+        materialsDivider: '03 // WHY THIS JACKET',
+        jacketHeading: 'Heavyweight feel. Your name sticker. Made to keep.',
+        jacketSub: 'Crafted from 350 GSM premium biowashed cotton with a custom vinyl/heat-press name sticker—structured panels, clean rib trim, and everyday wearability after school ends.',
+        stitchLabel: 'NAME STICKER PREVIEW',
+        stitchBadge: "BATCH '27",
+        stitchHint: 'TYPE YOUR NAME IN INFO',
+        stitchSpec: 'CUSTOM NAME STICKER',
+        reason1Title: '350 GSM Premium Biowashed Cotton',
+        reason1Desc: 'Heavyweight 350 GSM biowashed cotton gives the jacket rich structure, smooth surface handfeel, and natural pill resistance.',
+        reason2Title: 'Custom Name Sticker',
+        reason2Desc: 'Applied as a clean vinyl/heat-press name sticker—not embroidered—so it stays sharp and personal without heavy backing.',
+        reason3Title: 'Wearable Outside School',
+        reason3Desc: 'Snap-front closure, striped knit trims, and panelled sleeves hold their shape across campus, travel, and reunions.',
+        pollDivider: '04 // PICK ONE JACKET',
+        pollHeading: 'Choose one jacket option.',
+        pollSub: 'Only 1 option per person. Tap any jacket card to pick it—you can change your decision anytime before or after choosing.',
+        pollBadge: '1 PICK PER PERSON • SWITCH ANYTIME',
+        tallyTitle: 'LIVE VOTE TALLY',
+        tallyTotalLabel: 'Total People Voted:',
+        chestPrintHeading: 'CHEST PRINT',
+        chestPrintNote: 'Your 1st letter will be printed with your 1st name inside it.',
+        sizeChartHeading: 'Size',
+        infoBadge: 'INFO',
+        selectedLabel: 'YOUR SELECTED JACKET',
+        nameLabel: 'Full Name (First + Last)',
+        commentLabel: 'Comment',
+        commentNote: "Note: Please double-check your name spelling and size before confirming. Changes won't be possible once the bulk order is placed.",
+        submitBtn: 'Confirm My Vote',
+        paymentTitle: 'MODE OF PAYMENT',
+        paymentBody: 'Payment will be collected separately via UPI (GPay / PhonePe / Paytm) or Cash once voting closes. Please add your Name + Size in the payment note so your order is tracked accurately.',
+        footerRight: '350 GSM PREMIUM BIOWASHED COTTON • CUSTOM NAME STICKER',
+      };
+
+      const DEFAULT_JACKETS = [
+        { id: 'cloth-01', tag: '01 // CRIMSON ARCH', title: 'Batch ’27 Crimson Arch', description: '350 GSM premium biowashed cotton in deep charcoal & cream sleeves with name sticker.', image: makeJacketSvgUri('27', '#c83737', '#f5f2eb', 'arch'), backImage: '', fallbackStyle: 'arch' },
+        { id: 'cloth-02', tag: '02 // GOLD WING', title: 'Batch ’27 Gold Wing', description: '350 GSM premium biowashed cotton with gold trim, wing back motif, and name sticker.', image: makeJacketSvgUri('27', '#e6b450', '#f5f2eb', 'wings'), backImage: '', fallbackStyle: 'wings' },
+        { id: 'cloth-03', tag: '03 // CREAM MEDALLION', title: 'Batch ’27 Cream Medallion', description: '350 GSM premium biowashed cotton with bold cream back badge and name sticker.', image: makeJacketSvgUri('27', '#c83737', '#f5f2eb', 'circle'), backImage: '', fallbackStyle: 'circle' },
+        { id: 'cloth-04', tag: '04 // STREET FRAME', title: 'Batch ’27 Street Frame', description: '350 GSM premium biowashed cotton with crisp framed crest and name sticker.', image: makeJacketSvgUri('27', '#e6b450', '#f5f2eb', 'frame'), backImage: '', fallbackStyle: 'frame' },
+      ];
+
+      function getJSON(key, fallback) {
+        try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
+      }
+      function setJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
+      function getStr(key, fallback = '') { try { const v = localStorage.getItem(key); return v !== null ? v : fallback; } catch { return fallback; } }
+      function setStr(key, val) { try { localStorage.setItem(key, val); } catch {} }
+      function esc(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+      function getVoterId() {
+        let id = getStr(STORAGE.voterId, '');
+        if (!id) { id = 'v-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); setStr(STORAGE.voterId, id); }
+        return id;
+      }
+      function getScriptUrl() { return getStr(STORAGE.scriptUrl, DEFAULT_APPS_SCRIPT_URL).trim() || DEFAULT_APPS_SCRIPT_URL; }
+      function getConfigUrl() { return getStr(STORAGE.configUrl, DEFAULT_CONFIG_URL).trim() || DEFAULT_CONFIG_URL; }
+
+      // Compress uploaded image files into Data URLs so they embed cleanly in site-config.json
+      function fileToCompressedDataUrl(file, maxDim = 900, quality = 0.78) {
+        return new Promise((resolve, reject) => {
+          if (!file) return reject(new Error('No file'));
+          const reader = new FileReader();
+          reader.onload = () => {
+            const raw = String(reader.result || '');
+            if (file.type === 'image/svg+xml' || raw.startsWith('data:image/svg+xml')) {
+              return resolve(raw);
+            }
+            const img = new Image();
+            img.onload = () => {
+              let { width, height } = img;
+              if (width > maxDim || height > maxDim) {
+                const ratio = Math.min(maxDim / width, maxDim / height);
+                width = Math.max(1, Math.round(width * ratio));
+                height = Math.max(1, Math.round(height * ratio));
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) return resolve(raw);
+              ctx.drawImage(img, 0, 0, width, height);
+              const outType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+              const dataUrl = outType === 'image/png' ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality);
+              resolve(dataUrl.length < raw.length ? dataUrl : raw);
+            };
+            img.onerror = () => resolve(raw);
+            img.src = raw;
+          };
+          reader.onerror = () => reject(reader.error || new Error('Read failed'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // DOM refs
+      const headerTotalEl = document.getElementById('header-total-votes');
+      const heroTotalEl = document.getElementById('hero-total-votes');
+      const syncStatusTextEl = document.getElementById('sync-status-text');
+      const syncStatusDotEl = document.getElementById('sync-status-dot');
+      const tallyTotalPeopleEl = document.getElementById('tally-total-people');
+      const perClothTallyListEl = document.getElementById('per-cloth-tally-list');
+      const manualRefreshTallyBtn = document.getElementById('manual-refresh-tally-btn');
+      const jacketGridEl = document.getElementById('jacket-grid');
+      const sizeChartImgEl = document.getElementById('size-chart-img');
+      const chestPrintImgEl = document.getElementById('chest-print-img');
+      const sizeMcqGridEl = document.getElementById('size-mcq-grid');
+
+      const selectedJacketTitleEl = document.getElementById('selected-jacket-title');
+      const formConfirmedBadgeEl = document.getElementById('form-confirmed-badge');
+      const summaryNameEl = document.getElementById('summary-name');
+      const summaryJacketEl = document.getElementById('summary-jacket');
+      const summarySizeEl = document.getElementById('summary-size');
+      const summaryCommentEl = document.getElementById('summary-comment');
+      const svgNameStitchEl = document.getElementById('svg-name-stitch');
+
+      const voteForm = document.getElementById('jacket-vote-form');
+      const voterNameInput = document.getElementById('voter-name');
+      const voterCommentInput = document.getElementById('voter-comment');
+      const voterNameErrorEl = document.getElementById('voter-name-error');
+      const submitChoiceBtn = document.getElementById('submit-choice-btn');
+
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxTagEl = document.getElementById('lightbox-tag');
+      const lightboxTitleEl = document.getElementById('lightbox-title');
+      const lightboxDescEl = document.getElementById('lightbox-desc');
+      const lightboxImagesGrid = document.getElementById('lightbox-images-grid');
+      const lightboxFrontImg = document.getElementById('lightbox-front-img');
+      const lightboxBackImg = document.getElementById('lightbox-back-img');
+      const lightboxBackWrap = document.getElementById('lightbox-back-wrap');
+      const lightboxPickBtn = document.getElementById('lightbox-pick-btn');
+      const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+      let lightboxJacketId = null;
+
+      const openStudioBtn = document.getElementById('open-studio-btn');
+      const footerBadgeBtn = document.getElementById('footer-creator-badge');
+      const passcodeModal = document.getElementById('passcode-modal');
+      const passcodeForm = document.getElementById('passcode-form');
+      const passcodeInput = document.getElementById('passcode-input');
+      const passcodeError = document.getElementById('passcode-error');
+      const passcodeCancel = document.getElementById('passcode-cancel');
+      const creatorStudioEl = document.getElementById('creator-studio');
+      const editScriptUrlInput = document.getElementById('edit-script-url');
+      const editConfigUrlInput = document.getElementById('edit-config-url');
+      const syncNowBtn = document.getElementById('sync-now-btn');
+      const syncConfigBtn = document.getElementById('sync-config-btn');
+      const lockStudioBtn = document.getElementById('lock-studio-btn');
+      const addJacketBtn = document.getElementById('add-jacket-btn');
+      const saveStudioBtn = document.getElementById('save-studio-btn');
+      const resetTextBtn = document.getElementById('reset-text-btn');
+      const resetJacketsBtn = document.getElementById('reset-jackets-btn');
+      const copyConfigBtn = document.getElementById('copy-config-btn');
+      const downloadConfigBtn = document.getElementById('download-config-btn');
+      const importConfigBtn = document.getElementById('import-config-btn');
+      const importConfigFile = document.getElementById('import-config-file');
+      const exportCsvBtn = document.getElementById('export-csv-btn');
+      const creatorJacketListEl = document.getElementById('creator-jacket-list');
+      const studioEntryCountEl = document.getElementById('studio-entry-count');
+      const studioResponsesListEl = document.getElementById('studio-responses-list');
+      const studioPassChangeEl = document.getElementById('studio-pass-change');
+      const editChestPrintUrlInput = document.getElementById('edit-chest-print-url');
+      const editSizeChartUrlInput = document.getElementById('edit-size-chart-url');
+      const uploadChestPrintFile = document.getElementById('upload-chest-print-file');
+      const uploadSizeChartFile = document.getElementById('upload-size-chart-file');
+      const previewChestPrintThumb = document.getElementById('preview-chest-print-thumb');
+      const previewSizeChartThumb = document.getElementById('preview-size-chart-thumb');
+      const editSizeOptionsInput = document.getElementById('edit-size-options');
+      const jsonSizeIndicatorEl = document.getElementById('json-size-indicator');
+
+      const toastEl = document.getElementById('toast');
+      const toastMsgEl = document.getElementById('toast-msg');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMsgEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      // State
+      let pageText = { ...DEFAULT_TEXT, ...getJSON(STORAGE.text, {}) };
+      let jackets = getJSON(STORAGE.jackets, DEFAULT_JACKETS);
+      if (!Array.isArray(jackets) || jackets.length === 0) jackets = DEFAULT_JACKETS.map((j) => ({ ...j }));
+      let sizeChartSrc = getStr(STORAGE.sizeChart, DEFAULT_SIZE_CHART_SVG) || DEFAULT_SIZE_CHART_SVG;
+      let chestPrintSrc = getStr(STORAGE.chestPrint, DEFAULT_CHEST_PRINT_SVG) || DEFAULT_CHEST_PRINT_SVG;
+      let sizeOptions = getJSON(STORAGE.sizes, DEFAULT_SIZES);
+      if (!Array.isArray(sizeOptions) || sizeOptions.length === 0) sizeOptions = [...DEFAULT_SIZES];
+      let selectedJacketId = getStr(STORAGE.selected, '') || jackets[0].id;
+      let selectedSize = getStr(STORAGE.selectedSize, '');
+      let responses = getJSON(STORAGE.responses, []);
+      if (!Array.isArray(responses)) responses = [];
+      let remoteTally = null;
+
+      const TEXT_MAP = [
+        ['brandName', 'txt-brand-name', 'edit-brand-name'],
+        ['navStory', 'txt-nav-story', 'edit-nav-story'],
+        ['navCompany', 'txt-nav-company', 'edit-nav-company'],
+        ['navMaterials', 'txt-nav-materials', 'edit-nav-materials'],
+        ['navPoll', 'txt-nav-poll', 'edit-nav-poll'],
+        ['votedLabel', 'txt-voted-label', 'edit-voted-label'],
+        ['headerCta', 'txt-header-cta', 'edit-header-cta'],
+        ['heroTag', 'txt-hero-tag', 'edit-hero-tag'],
+        ['heroTitle', 'txt-hero-title', 'edit-hero-title'],
+        ['heroSub', 'txt-hero-sub', 'edit-hero-sub'],
+        ['heroVotedCopy', 'txt-hero-voted-copy', 'edit-hero-voted-copy'],
+        ['ctaPick', 'txt-cta-pick', 'edit-cta-pick'],
+        ['ctaScroll', 'txt-cta-scroll', 'edit-cta-scroll'],
+        ['heroMetaLeft', 'txt-hero-meta-left', 'edit-hero-meta-left'],
+        ['heroMetaRight', 'txt-hero-meta-right', 'edit-hero-meta-right'],
+        ['ticker1', 'txt-ticker-1', 'edit-ticker-1'],
+        ['ticker2', 'txt-ticker-2', 'edit-ticker-2'],
+        ['ticker3', 'txt-ticker-3', 'edit-ticker-3'],
+        ['ticker4', 'txt-ticker-4', 'edit-ticker-4'],
+        ['ticker5', 'txt-ticker-5', 'edit-ticker-5'],
+        ['storyDivider', 'txt-story-divider', 'edit-story-divider'],
+        ['storyEyebrow', 'txt-story-eyebrow', 'edit-story-eyebrow'],
+        ['storyHeading', 'txt-story-heading', 'edit-story-heading'],
+        ['storyQuote', 'txt-story-quote', 'edit-story-quote'],
+        ['storyCaption', 'txt-story-caption', 'edit-story-caption'],
+        ['storyP1', 'txt-story-p1', 'edit-story-p1'],
+        ['storyP2', 'txt-story-p2', 'edit-story-p2'],
+        ['storyP3', 'txt-story-p3', 'edit-story-p3'],
+        ['companyDivider', 'txt-company-divider', 'edit-company-divider'],
+        ['companyEyebrow', 'txt-company-eyebrow', 'edit-company-eyebrow'],
+        ['companyHeading', 'txt-company-heading', 'edit-company-heading'],
+        ['companyQuote', 'txt-company-quote', 'edit-company-quote'],
+        ['companyCaption', 'txt-company-caption', 'edit-company-caption'],
+        ['companyP1', 'txt-company-p1', 'edit-company-p1'],
+        ['companyP2', 'txt-company-p2', 'edit-company-p2'],
+        ['companyP3', 'txt-company-p3', 'edit-company-p3'],
+        ['riskBadge', 'txt-risk-badge', 'edit-risk-badge'],
+        ['riskText', 'txt-risk-text', 'edit-risk-text'],
+        ['materialsDivider', 'txt-materials-divider', 'edit-materials-divider'],
+        ['jacketHeading', 'txt-jacket-heading', 'edit-jacket-heading'],
+        ['jacketSub', 'txt-jacket-sub', 'edit-jacket-sub'],
+        ['stitchLabel', 'txt-stitch-label', 'edit-stitch-label'],
+        ['stitchBadge', 'txt-stitch-badge', 'edit-stitch-badge'],
+        ['stitchHint', 'txt-stitch-hint', 'edit-stitch-hint'],
+        ['stitchSpec', 'txt-stitch-spec', 'edit-stitch-spec'],
+        ['reason1Title', 'txt-reason1-title', 'edit-reason1-title'],
+        ['reason1Desc', 'txt-reason1-desc', 'edit-reason1-desc'],
+        ['reason2Title', 'txt-reason2-title', 'edit-reason2-title'],
+        ['reason2Desc', 'txt-reason2-desc', 'edit-reason2-desc'],
+        ['reason3Title', 'txt-reason3-title', 'edit-reason3-title'],
+        ['reason3Desc', 'txt-reason3-desc', 'edit-reason3-desc'],
+        ['pollDivider', 'txt-poll-divider', 'edit-poll-divider'],
+        ['pollHeading', 'txt-poll-heading', 'edit-poll-heading'],
+        ['pollSub', 'txt-poll-sub', 'edit-poll-sub'],
+        ['pollBadge', 'txt-poll-badge', 'edit-poll-badge'],
+        ['tallyTitle', 'txt-tally-title', 'edit-tally-title'],
+        ['tallyTotalLabel', 'txt-tally-total-label', 'edit-tally-total-label'],
+        ['chestPrintHeading', 'txt-chest-print-heading', 'edit-chest-print-heading'],
+        ['chestPrintNote', 'txt-chest-print-note', 'edit-chest-print-note'],
+        ['sizeChartHeading', 'txt-size-chart-heading', 'edit-size-chart-heading'],
+        ['infoBadge', 'txt-info-badge', 'edit-info-badge'],
+        ['selectedLabel', 'txt-selected-label', 'edit-selected-label'],
+        ['nameLabel', 'txt-name-label', 'edit-name-label'],
+        ['commentLabel', 'txt-comment-label', 'edit-comment-label'],
+        ['commentNote', 'txt-comment-note', 'edit-comment-note'],
+        ['submitBtn', 'submit-choice-btn', 'edit-submit-btn'],
+        ['paymentTitle', 'txt-payment-title', 'edit-payment-title'],
+        ['paymentBody', 'txt-payment-body', 'edit-payment-body'],
+        ['footerRight', 'txt-footer-right', 'edit-footer-right'],
+      ];
+
+      function updateJsonSizeIndicator() {
+        if (!jsonSizeIndicatorEl) return;
+        const bytes = new Blob([JSON.stringify(buildFullConfig())]).size;
+        const kb = (bytes / 1024).toFixed(1);
+        jsonSizeIndicatorEl.textContent = bytes > 1024 * 1024 ? `JSON ${(bytes / (1024 * 1024)).toFixed(2)} MB` : `JSON ${kb} KB`;
+      }
+
+      function renderText() {
+        TEXT_MAP.forEach(([key, domId, inputId]) => {
+          const val = pageText[key] !== undefined ? pageText[key] : DEFAULT_TEXT[key];
+          const domEl = document.getElementById(domId);
+          if (domEl) domEl.textContent = val;
+          const inpEl = document.getElementById(inputId);
+          if (inpEl) inpEl.value = val;
+        });
+        ['ticker1', 'ticker2', 'ticker3', 'ticker4', 'ticker5'].forEach((k) => {
+          const dup = document.getElementById(`txt-${k.replace('ticker', 'ticker-')}-dup`);
+          if (dup) dup.textContent = pageText[k] || DEFAULT_TEXT[k];
+        });
+        updateJsonSizeIndicator();
+      }
+
+      function renderSizeChartAndMcq() {
+        chestPrintImgEl.src = chestPrintSrc || DEFAULT_CHEST_PRINT_SVG;
+        editChestPrintUrlInput.value = chestPrintSrc || '';
+        previewChestPrintThumb.src = chestPrintSrc || DEFAULT_CHEST_PRINT_SVG;
+
+        sizeChartImgEl.src = sizeChartSrc || DEFAULT_SIZE_CHART_SVG;
+        editSizeChartUrlInput.value = sizeChartSrc || '';
+        previewSizeChartThumb.src = sizeChartSrc || DEFAULT_SIZE_CHART_SVG;
+
+        editSizeOptionsInput.value = sizeOptions.join(', ');
+
+        sizeMcqGridEl.innerHTML = '';
+        sizeOptions.forEach((sz) => {
+          const isActive = selectedSize === sz;
+          const label = document.createElement('label');
+          label.className = `size-tile ${isActive ? 'active' : ''}`;
+          label.setAttribute('role', 'radio');
+          label.setAttribute('aria-checked', String(isActive));
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = 'jacket-size';
+          radio.value = sz;
+          radio.checked = isActive;
+          radio.addEventListener('change', () => {
+            selectedSize = sz;
+            setStr(STORAGE.selectedSize, sz);
+            renderSizeChartAndMcq();
+            updateInfoSummary();
+            showToast(`Size ${sz} selected`);
+          });
+
+          const span = document.createElement('span');
+          span.textContent = sz;
+          label.appendChild(radio);
+          label.appendChild(span);
+          sizeMcqGridEl.appendChild(label);
+        });
+        updateJsonSizeIndicator();
+      }
+
+      function updateInfoSummary() {
+        const chosen = jackets.find((j) => j.id === selectedJacketId);
+        selectedJacketTitleEl.textContent = chosen ? chosen.title : 'No jacket chosen yet';
+        formConfirmedBadgeEl.classList.toggle('hidden', getStr(STORAGE.confirmed, '') !== '1');
+        summaryNameEl.textContent = voterNameInput.value.trim() || '—';
+        summaryJacketEl.textContent = chosen ? chosen.title : 'Not selected';
+        summarySizeEl.textContent = selectedSize || 'Not selected';
+        summaryCommentEl.textContent = voterCommentInput.value.trim() || '—';
+      }
+
+      function computeTallies() {
+        const counts = {};
+        jackets.forEach((j) => { counts[j.id] = 0; });
+
+        const localCount = Array.isArray(responses) ? responses.length : 0;
+        const hasConfirmedLocal = getStr(STORAGE.confirmed, '') === '1';
+
+        if (remoteTally && typeof remoteTally.totalVotes === 'number' && !Number.isNaN(remoteTally.totalVotes)) {
+          const remoteTotal = Math.max(0, remoteTally.totalVotes);
+          // If the user just submitted locally and the sheet hasn't reflected it yet, keep at least localCount
+          const totalPeople = hasConfirmedLocal ? Math.max(remoteTotal, localCount) : remoteTotal;
+          return { totalPeople, counts };
+        }
+
+        return { totalPeople: localCount, counts };
+      }
+
+      function renderTallies() {
+        const { totalPeople } = computeTallies();
+        if (headerTotalEl) headerTotalEl.textContent = String(totalPeople);
+        if (heroTotalEl) heroTotalEl.textContent = String(totalPeople);
+        if (tallyTotalPeopleEl) tallyTotalPeopleEl.textContent = String(totalPeople);
+      }
+
+      function parseRemoteTotal(data) {
+        if (!data || typeof data !== 'object') return NaN;
+        const raw = data.totalVotes ?? data.total ?? data.count;
+        if (raw === undefined || raw === null || raw === '') return NaN;
+        const num = Number(raw);
+        return Number.isNaN(num) ? NaN : Math.max(0, num);
+      }
+
+      function fetchJsonpTally(baseUrl, timeoutMs = 6000) {
+        return new Promise((resolve, reject) => {
+          const cbName = '__c27_tally_cb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+          const sep = baseUrl.includes('?') ? '&' : '?';
+          const script = document.createElement('script');
+          let done = false;
+
+          const cleanup = () => {
+            if (script.parentNode) script.parentNode.removeChild(script);
+            try { delete window[cbName]; } catch { window[cbName] = undefined; }
+          };
+
+          const timer = setTimeout(() => {
+            if (done) return;
+            done = true;
+            cleanup();
+            reject(new Error('JSONP timeout'));
+          }, timeoutMs);
+
+          window[cbName] = (data) => {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            cleanup();
+            resolve(data);
+          };
+
+          script.src = `${baseUrl}${sep}callback=${encodeURIComponent(cbName)}&t=${Date.now()}`;
+          script.onerror = () => {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            cleanup();
+            reject(new Error('JSONP load failed'));
+          };
+          document.body.appendChild(script);
+        });
+      }
+
+      function setSyncBadge(mode) {
+        if (!syncStatusTextEl || !syncStatusDotEl) return;
+        if (mode === 'LIVE') {
+          syncStatusTextEl.textContent = 'LIVE';
+          syncStatusDotEl.className = 'dot-live';
+        } else {
+          syncStatusTextEl.textContent = 'LOCAL';
+          syncStatusDotEl.className = 'dot-local';
+        }
+      }
+
+      async function fetchRemoteTallies(notify = false) {
+        const baseUrl = getScriptUrl();
+        if (!baseUrl) {
+          setSyncBadge('LOCAL');
+          renderTallies();
+          return;
+        }
+        const url = `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}t=${Date.now()}`;
+
+        try {
+          const res = await fetch(url, { method: 'GET', redirect: 'follow', cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const rawText = await res.text();
+          const data = JSON.parse(rawText);
+          const total = parseRemoteTotal(data);
+          if (!Number.isNaN(total)) {
+            remoteTally = { totalVotes: total };
+            setSyncBadge('LIVE');
+            renderTallies();
+            if (notify) showToast('Synced live tally across all browsers');
+            return;
+          }
+          throw new Error('Bad tally payload');
+        } catch {
+          try {
+            const data = await fetchJsonpTally(baseUrl);
+            const total = parseRemoteTotal(data);
+            if (!Number.isNaN(total)) {
+              remoteTally = { totalVotes: total };
+              setSyncBadge('LIVE');
+              renderTallies();
+              if (notify) showToast('Synced live tally via JSONP');
+              return;
+            }
+          } catch {}
+          setSyncBadge('LOCAL');
+          renderTallies();
+          if (notify) showToast('Using local tally — check Apps Script URL/access');
+        }
+      }
+
+      function chooseJacket(jacketId, notify = false) {
+        const target = jackets.find((j) => j.id === jacketId);
+        if (!target) return;
+        const prevId = selectedJacketId;
+        selectedJacketId = target.id;
+        setStr(STORAGE.selected, selectedJacketId);
+
+        const selfIdx = responses.findIndex((r) => r && r.isSelf === true);
+        if (selfIdx >= 0) {
+          responses[selfIdx] = { ...responses[selfIdx], jacketId: target.id, jacketTitle: target.title, timestamp: new Date().toLocaleString() };
+          setJSON(STORAGE.responses, responses);
+          renderCreatorResponses();
+        }
+
+        document.querySelectorAll('.jacket-card').forEach((card) => {
+          const active = card.getAttribute('data-jacket-id') === selectedJacketId;
+          card.classList.toggle('selected', active);
+          const btn = card.querySelector('.select-btn');
+          if (btn) {
+            btn.textContent = active ? 'Picked ✓ (1 of 1)' : 'Choose This One';
+            btn.className = active ? 'select-btn picked' : 'select-btn';
+          }
+        });
+
+        updateInfoSummary();
+        renderTallies();
+        if (notify) showToast(prevId && prevId !== target.id ? `Switched to ${target.title}` : `Picked ${target.title}`);
+      }
+
+      function renderJacketCards() {
+        jacketGridEl.innerHTML = '';
+        jackets.forEach((jacket, idx) => {
+          const isPicked = jacket.id === selectedJacketId;
+          const fallbackSrc = makeJacketSvgUri('27', idx % 2 === 0 ? '#c83737' : '#e6b450', '#f5f2eb', jacket.fallbackStyle || 'arch');
+          const card = document.createElement('article');
+          card.setAttribute('data-jacket-id', jacket.id);
+          card.className = `jacket-card ${isPicked ? 'selected' : ''}`;
+          card.innerHTML = `
+            <div>
+              <div class="card-top-row">
+                <span class="card-tag">${esc(jacket.tag || `0${idx + 1} // DESIGN`)}</span>
+              </div>
+              <div class="card-img-box">
+                <img src="${esc(jacket.image || fallbackSrc)}" alt="${esc(jacket.title)}" onerror="this.onerror=null;this.src='${fallbackSrc}';" />
+                <button type="button" class="view-btn">Front / Back</button>
+              </div>
+              <h3 class="card-title">${esc(jacket.title)}</h3>
+              <p class="card-desc">${esc(jacket.description)}</p>
+            </div>
+            <div class="card-footer">
+              <button type="button" class="select-btn ${isPicked ? 'picked' : ''}">${isPicked ? 'Picked ✓ (1 of 1)' : 'Choose This One'}</button>
+            </div>
+          `;
+          card.addEventListener('click', (e) => { if (!e.target.closest('.view-btn')) chooseJacket(jacket.id, true); });
+          card.querySelector('.view-btn').addEventListener('click', (e) => { e.stopPropagation(); openLightbox(jacket.id); });
+          jacketGridEl.appendChild(card);
+        });
+        updateInfoSummary();
+        renderTallies();
+        updateJsonSizeIndicator();
+      }
+
+      function openLightbox(jacketId) {
+        const jacket = jackets.find((j) => j.id === jacketId);
+        if (!jacket) return;
+        lightboxJacketId = jacket.id;
+        lightboxTagEl.textContent = jacket.tag || 'FRONT & BACK VIEW';
+        lightboxTitleEl.textContent = jacket.title;
+        lightboxDescEl.textContent = jacket.description;
+        lightboxFrontImg.src = jacket.image || makeJacketSvgUri('27', '#c83737', '#f5f2eb', jacket.fallbackStyle || 'arch');
+        if (jacket.backImage && jacket.backImage.trim()) {
+          lightboxBackWrap.classList.remove('hidden');
+          lightboxImagesGrid.classList.add('two-cols');
+          lightboxBackImg.src = jacket.backImage.trim();
+        } else {
+          lightboxBackWrap.classList.add('hidden');
+          lightboxImagesGrid.classList.remove('two-cols');
+        }
+        lightboxPickBtn.textContent = selectedJacketId === jacket.id ? 'Picked ✓' : 'Pick This Jacket';
+        lightboxModal.classList.remove('hidden');
+      }
+      function closeLightbox() { lightboxModal.classList.add('hidden'); lightboxJacketId = null; }
+      closeLightboxBtn.addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', (e) => { if (e.target === lightboxModal) closeLightbox(); });
+      lightboxPickBtn.addEventListener('click', () => { if (lightboxJacketId) { chooseJacket(lightboxJacketId, true); closeLightbox(); } });
+
+      function syncNameInput() {
+        const val = voterNameInput.value.trim();
+        svgNameStitchEl.textContent = val ? val.toUpperCase() : 'YOUR NAME';
+        setStr(STORAGE.name, voterNameInput.value);
+        if (val && val.replace(/\s+/g, ' ').split(' ').length >= 2) {
+          voterNameErrorEl.classList.add('hidden');
+          voterNameInput.classList.remove('error-border');
+        }
+        updateInfoSummary();
+      }
+      voterNameInput.addEventListener('input', syncNameInput);
+      voterCommentInput.addEventListener('input', () => { setStr(STORAGE.comment, voterCommentInput.value); updateInfoSummary(); });
+
+      voteForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = voterNameInput.value.trim().replace(/\s+/g, ' ');
+        const comment = voterCommentInput.value.trim();
+        const chosen = jackets.find((j) => j.id === selectedJacketId);
+        const size = selectedSize.trim();
+
+        if (!chosen) { showToast('Pick 1 jacket option first'); return; }
+        if (!size) { showToast('Select a size from the chart'); document.getElementById('size-section').scrollIntoView({ behavior: 'smooth' }); return; }
+        if (!name || name.split(' ').length < 2) {
+          voterNameErrorEl.classList.remove('hidden');
+          voterNameInput.classList.add('error-border');
+          voterNameInput.focus();
+          showToast('Enter your First + Last name');
+          return;
+        }
+
+        const voterId = getVoterId();
+        const entry = { id: voterId, timestamp: new Date().toLocaleString(), name, jacketId: chosen.id, jacketTitle: chosen.title, size, comment, isSelf: true };
+        const isNewSubmission = getStr(STORAGE.confirmed, '') !== '1';
+        const idx = responses.findIndex((r) => r && r.isSelf === true);
+        if (idx >= 0) responses[idx] = entry; else responses.unshift(entry);
+        setJSON(STORAGE.responses, responses);
+        setStr(STORAGE.confirmed, '1');
+        if (isNewSubmission && remoteTally && typeof remoteTally.totalVotes === 'number') {
+          remoteTally = { totalVotes: remoteTally.totalVotes + 1 };
+        }
+        updateInfoSummary();
+        renderCreatorResponses();
+        renderTallies();
+
+        const scriptUrl = getScriptUrl();
+        if (scriptUrl) {
+          submitChoiceBtn.disabled = true;
+          submitChoiceBtn.textContent = 'Saving Vote...';
+          try {
+            await fetch(scriptUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ voterId, name, jacket: chosen.title, size, comment }),
+            });
+            setTimeout(() => fetchRemoteTallies(false), 1200);
+          } catch {}
+          finally {
+            submitChoiceBtn.disabled = false;
+            submitChoiceBtn.textContent = pageText.submitBtn || DEFAULT_TEXT.submitBtn;
+          }
+        }
+        showToast(`Vote saved for ${name} (${size})`);
+      });
+
+      function unlockStudioModal() {
+        passcodeInput.value = '';
+        passcodeError.classList.add('hidden');
+        passcodeModal.classList.remove('hidden');
+        setTimeout(() => passcodeInput.focus(), 50);
+      }
+      openStudioBtn.addEventListener('click', unlockStudioModal);
+
+      let footerTaps = 0, footerTapTimer = null;
+      footerBadgeBtn.addEventListener('click', () => {
+        footerTaps += 1;
+        clearTimeout(footerTapTimer);
+        footerTapTimer = setTimeout(() => { footerTaps = 0; }, 1800);
+        if (footerTaps >= 5) { footerTaps = 0; unlockStudioModal(); }
+      });
+
+      passcodeCancel.addEventListener('click', () => passcodeModal.classList.add('hidden'));
+      passcodeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = passcodeInput.value.trim();
+        const saved = getStr(STORAGE.passcode, '0000') || '0000';
+        if (entered === saved || entered === '0000' || entered === '2027') {
+          passcodeModal.classList.add('hidden');
+          studioPassChangeEl.value = saved;
+          editScriptUrlInput.value = getScriptUrl();
+          editConfigUrlInput.value = getConfigUrl();
+          renderCreatorJackets();
+          renderCreatorResponses();
+          updateJsonSizeIndicator();
+          creatorStudioEl.classList.remove('hidden');
+          creatorStudioEl.scrollIntoView({ behavior: 'smooth' });
+          showToast('Creator Studio unlocked');
+        } else {
+          passcodeError.classList.remove('hidden');
+        }
+      });
+
+      lockStudioBtn.addEventListener('click', () => { creatorStudioEl.classList.add('hidden'); showToast('Creator Studio locked'); });
+      manualRefreshTallyBtn.addEventListener('click', () => fetchRemoteTallies(true));
+      syncNowBtn.addEventListener('click', () => {
+        if (editScriptUrlInput.value.trim()) setStr(STORAGE.scriptUrl, editScriptUrlInput.value.trim());
+        fetchRemoteTallies(true);
+      });
+
+      function renderCreatorJackets() {
+        creatorJacketListEl.innerHTML = '';
+        jackets.forEach((j, i) => {
+          const d = document.createElement('div');
+          d.className = 'cj-card';
+          d.innerHTML = `
+            <div class="cj-card-head">
+              <span class="eyebrow-gold" style="margin:0;">JACKET #${i + 1}</span>
+              <div class="cj-actions">
+                <button type="button" class="btn-sm btn-dark cj-up" ${i === 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" class="btn-sm btn-dark cj-down" ${i === jackets.length - 1 ? 'disabled' : ''}>↓</button>
+                <button type="button" class="btn-sm btn-crimson cj-del">✕</button>
+              </div>
+            </div>
+            <input type="text" class="cj-tag studio-input" value="${esc(j.tag)}" placeholder="Tag" style="margin-bottom:6px;" />
+            <input type="text" class="cj-title studio-input" value="${esc(j.title)}" placeholder="Title" style="margin-bottom:6px;" />
+            <textarea class="cj-desc studio-textarea" rows="2" placeholder="Description">${esc(j.description)}</textarea>
+            <div class="cj-thumb-row">
+              <div class="cj-thumb-box">
+                <span class="studio-mini-label">FRONT IMAGE (URL / EMBEDDED)</span>
+                <input type="text" class="cj-front-url studio-input" value="${esc(j.image || '')}" />
+                <input type="file" accept="image/*" class="cj-front-file file-input-sm" />
+                <img src="${esc(j.image || '')}" alt="Front preview" />
+              </div>
+              <div class="cj-thumb-box">
+                <span class="studio-mini-label">BACK IMAGE (URL / EMBEDDED)</span>
+                <input type="text" class="cj-back-url studio-input" value="${esc(j.backImage || '')}" />
+                <input type="file" accept="image/*" class="cj-back-file file-input-sm" />
+                <img src="${esc(j.backImage || j.image || '')}" alt="Back preview" />
+              </div>
+            </div>
+          `;
+
+          const syncCardToState = () => {
+            j.tag = d.querySelector('.cj-tag').value.trim();
+            j.title = d.querySelector('.cj-title').value.trim();
+            j.description = d.querySelector('.cj-desc').value.trim();
+            j.image = d.querySelector('.cj-front-url').value.trim();
+            j.backImage = d.querySelector('.cj-back-url').value.trim();
+            setJSON(STORAGE.jackets, jackets);
+            renderJacketCards();
+          };
+
+          d.querySelector('.cj-tag').addEventListener('input', syncCardToState);
+          d.querySelector('.cj-title').addEventListener('input', syncCardToState);
+          d.querySelector('.cj-desc').addEventListener('input', syncCardToState);
+          d.querySelector('.cj-front-url').addEventListener('change', () => { syncCardToState(); renderCreatorJackets(); });
+          d.querySelector('.cj-back-url').addEventListener('change', () => { syncCardToState(); renderCreatorJackets(); });
+
+          d.querySelector('.cj-front-file').addEventListener('change', async (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            const dataUrl = await fileToCompressedDataUrl(f, 820, 0.76);
+            j.image = dataUrl;
+            setJSON(STORAGE.jackets, jackets);
+            renderJacketCards();
+            renderCreatorJackets();
+            showToast(`Embedded Front image for #${i + 1}`);
+          });
+
+          d.querySelector('.cj-back-file').addEventListener('change', async (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            const dataUrl = await fileToCompressedDataUrl(f, 820, 0.76);
+            j.backImage = dataUrl;
+            setJSON(STORAGE.jackets, jackets);
+            renderJacketCards();
+            renderCreatorJackets();
+            showToast(`Embedded Back image for #${i + 1}`);
+          });
+
+          d.querySelector('.cj-up').addEventListener('click', () => {
+            if (i <= 0) return;
+            [jackets[i - 1], jackets[i]] = [jackets[i], jackets[i - 1]];
+            setJSON(STORAGE.jackets, jackets);
+            renderJacketCards();
+            renderCreatorJackets();
+          });
+
+          d.querySelector('.cj-down').addEventListener('click', () => {
+            if (i >= jackets.length - 1) return;
+            [jackets[i + 1], jackets[i]] = [jackets[i], jackets[i + 1]];
+            setJSON(STORAGE.jackets, jackets);
+            renderJacketCards();
+            renderCreatorJackets();
+          });
+
+          d.querySelector('.cj-del').addEventListener('click', () => {
+            if (jackets.length <= 1) { showToast('Keep at least 1 jacket'); return; }
+            jackets.splice(i, 1);
+            if (!jackets.some((x) => x.id === selectedJacketId)) selectedJacketId = jackets[0].id;
+            setJSON(STORAGE.jackets, jackets);
+            renderJacketCards();
+            renderCreatorJackets();
+          });
+
+          creatorJacketListEl.appendChild(d);
+        });
+      }
+
+      uploadChestPrintFile.addEventListener('change', async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        chestPrintSrc = await fileToCompressedDataUrl(f, 960, 0.8);
+        setStr(STORAGE.chestPrint, chestPrintSrc);
+        renderSizeChartAndMcq();
+        showToast('Embedded Chest Print image');
+      });
+
+      uploadSizeChartFile.addEventListener('change', async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        sizeChartSrc = await fileToCompressedDataUrl(f, 960, 0.8);
+        setStr(STORAGE.sizeChart, sizeChartSrc);
+        renderSizeChartAndMcq();
+        showToast('Embedded Size Chart image');
+      });
+
+      function renderCreatorResponses() {
+        studioEntryCountEl.textContent = String(responses.length);
+        if (responses.length === 0) {
+          studioResponsesListEl.innerHTML = '<p class="txt-stone" style="font-family:var(--font-mono);font-size:12px;">No local entries recorded yet.</p>';
+          return;
+        }
+        studioResponsesListEl.innerHTML = responses.map((r) => `
+          <div class="response-item">
+            <div><strong class="txt-cream">${esc(r.name)}</strong> <span class="badge-mini">${esc(r.jacketTitle)}</span> <span class="badge-mini">Size: ${esc(r.size || '—')}</span></div>
+            <span class="txt-stone" style="font-family:var(--font-mono);font-size:10px;">${esc(r.timestamp || '')}</span>
+          </div>
+        `).join('');
+      }
+
+      addJacketBtn.addEventListener('click', () => {
+        const n = jackets.length + 1;
+        jackets.push({
+          id: `cloth-${Date.now()}`,
+          tag: `0${n} // CUSTOM`,
+          title: `Batch ’27 Design 0${n}`,
+          description: '350 GSM premium biowashed cotton with custom name sticker.',
+          image: makeJacketSvgUri('27', n % 2 === 0 ? '#e6b450' : '#c83737', '#f5f2eb', 'arch'),
+          backImage: '',
+          fallbackStyle: 'arch',
+        });
+        setJSON(STORAGE.jackets, jackets);
+        renderJacketCards();
+        renderCreatorJackets();
+      });
+
+      saveStudioBtn.addEventListener('click', () => {
+        TEXT_MAP.forEach(([key, , inputId]) => {
+          const el = document.getElementById(inputId);
+          if (el) pageText[key] = el.value.trim() || DEFAULT_TEXT[key];
+        });
+        setJSON(STORAGE.text, pageText);
+        renderText();
+
+        if (editChestPrintUrlInput.value.trim()) {
+          chestPrintSrc = editChestPrintUrlInput.value.trim();
+          setStr(STORAGE.chestPrint, chestPrintSrc);
+        }
+        if (editSizeChartUrlInput.value.trim()) {
+          sizeChartSrc = editSizeChartUrlInput.value.trim();
+          setStr(STORAGE.sizeChart, sizeChartSrc);
+        }
+        const parsedSizes = editSizeOptionsInput.value.split(',').map((s) => s.trim()).filter(Boolean);
+        if (parsedSizes.length > 0) {
+          sizeOptions = parsedSizes;
+          setJSON(STORAGE.sizes, sizeOptions);
+        }
+        renderSizeChartAndMcq();
+
+        if (editScriptUrlInput.value.trim()) setStr(STORAGE.scriptUrl, editScriptUrlInput.value.trim());
+        if (editConfigUrlInput.value.trim()) setStr(STORAGE.configUrl, editConfigUrlInput.value.trim());
+        if (studioPassChangeEl.value.trim()) setStr(STORAGE.passcode, studioPassChangeEl.value.trim());
+
+        fetchRemoteTallies(false);
+        showToast('Saved all changes');
+      });
+
+      resetTextBtn.addEventListener('click', () => {
+        pageText = { ...DEFAULT_TEXT };
+        setJSON(STORAGE.text, pageText);
+        renderText();
+        showToast('Reset all text to default');
+      });
+
+      resetJacketsBtn.addEventListener('click', () => {
+        jackets = DEFAULT_JACKETS.map((j) => ({ ...j }));
+        setJSON(STORAGE.jackets, jackets);
+        renderJacketCards();
+        renderCreatorJackets();
+        showToast('Reset default jackets');
+      });
+
+      function buildFullConfig() {
+        return {
+          version: 4,
+          pageText,
+          jackets,
+          sizes: sizeOptions,
+          chestPrintSrc,
+          sizeChartSrc,
+          scriptUrl: getScriptUrl(),
+          configUrl: getConfigUrl(),
+        };
+      }
+
+      function applyFullConfig(cfg) {
+        if (!cfg || typeof cfg !== 'object') return;
+        if (cfg.pageText && typeof cfg.pageText === 'object') {
+          pageText = { ...DEFAULT_TEXT, ...cfg.pageText };
+          setJSON(STORAGE.text, pageText);
+          renderText();
+        }
+        if (Array.isArray(cfg.jackets) && cfg.jackets.length > 0) {
+          jackets = cfg.jackets;
+          setJSON(STORAGE.jackets, jackets);
+          if (!jackets.some((j) => j.id === selectedJacketId)) selectedJacketId = jackets[0].id;
+          renderJacketCards();
+          renderCreatorJackets();
+        }
+        if (Array.isArray(cfg.sizes) && cfg.sizes.length > 0) {
+          sizeOptions = cfg.sizes;
+          setJSON(STORAGE.sizes, sizeOptions);
+        }
+        if (typeof cfg.chestPrintSrc === 'string' && cfg.chestPrintSrc.trim()) {
+          chestPrintSrc = cfg.chestPrintSrc.trim();
+          setStr(STORAGE.chestPrint, chestPrintSrc);
+        }
+        if (typeof cfg.sizeChartSrc === 'string' && cfg.sizeChartSrc.trim()) {
+          sizeChartSrc = cfg.sizeChartSrc.trim();
+          setStr(STORAGE.sizeChart, sizeChartSrc);
+        }
+        if (typeof cfg.scriptUrl === 'string' && cfg.scriptUrl.trim()) {
+          setStr(STORAGE.scriptUrl, cfg.scriptUrl.trim());
+          if (editScriptUrlInput) editScriptUrlInput.value = cfg.scriptUrl.trim();
+        }
+        if (typeof cfg.configUrl === 'string' && cfg.configUrl.trim()) {
+          setStr(STORAGE.configUrl, cfg.configUrl.trim());
+          if (editConfigUrlInput) editConfigUrlInput.value = cfg.configUrl.trim();
+        }
+        renderSizeChartAndMcq();
+        renderTallies();
+        updateJsonSizeIndicator();
+      }
+
+      downloadConfigBtn.addEventListener('click', () => {
+        const jsonStr = JSON.stringify(buildFullConfig(), null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'site-config.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded site-config.json with embedded images');
+      });
+
+      importConfigBtn.addEventListener('click', () => importConfigFile.click());
+      importConfigFile.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            applyFullConfig(parsed);
+            showToast('Imported site-config.json + images');
+          } catch {
+            showToast('Invalid JSON file');
+          }
+        };
+        reader.readAsText(file);
+        importConfigFile.value = '';
+      });
+
+      copyConfigBtn.addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = JSON.stringify(buildFullConfig(), null, 2);
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        showToast('Copied config JSON');
+      });
+
+      exportCsvBtn.addEventListener('click', () => {
+        if (!responses.length) { showToast('No local responses to export'); return; }
+        const csv = [['Timestamp', 'Name', 'Jacket', 'Size', 'Comment'].join(','), ...responses.map((r) => [r.timestamp, r.name, r.jacketTitle, r.size, r.comment].map((c) => `"${String(c || '').replace(/"/g, '""')}"`).join(','))].join('\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'batch-2027-votes.csv'; a.click();
+      });
+
+      async function fetchSharedConfig(notify = false) {
+        const baseUrl = getConfigUrl();
+        if (!baseUrl) return;
+        const url = `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}t=${Date.now()}`;
+        try {
+          const res = await fetch(url, { redirect: 'follow', cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const cfg = await res.json();
+          applyFullConfig(cfg);
+          if (notify) showToast('Synced shared config + images');
+        } catch {
+          if (notify) showToast('Could not load shared config JSON');
+        }
+      }
+
+      syncConfigBtn.addEventListener('click', () => {
+        if (editConfigUrlInput.value.trim()) setStr(STORAGE.configUrl, editConfigUrlInput.value.trim());
+        fetchSharedConfig(true);
+      });
+
+      // Init
+      voterNameInput.value = getStr(STORAGE.name, '');
+      voterCommentInput.value = getStr(STORAGE.comment, '');
+      syncNameInput();
+      renderText();
+      renderJacketCards();
+      renderSizeChartAndMcq();
+      renderTallies();
+      fetchSharedConfig(false);
+      fetchRemoteTallies(false);
+
+      setInterval(() => {
+        if (!document.hidden) fetchRemoteTallies(false);
+      }, 10000);
+    });
+  </script>
+</body>
+</html>
